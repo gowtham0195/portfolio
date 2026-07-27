@@ -1,0 +1,2193 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gowtham | Portfolio</title>
+  <meta name="description" content="Gowtham - UI/UX Designer, Full Stack Developer, and Graphics Designer portfolio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: ['attribute', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          colors: {
+            bg:       '#07111f',
+            'bg-2':   '#0b1628',
+            accent:   '#6ea8fe',
+            'accent-2': '#9b7bff',
+            'accent-3': '#06b6d4',
+            text:     '#f5f7fb',
+            muted:    '#a8b3c7',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+          },
+          borderRadius: {
+            card: '26px',
+            '2xl': '18px',
+          },
+          boxShadow: {
+            glass: '0 24px 70px rgba(0,0,0,0.38)',
+            'glass-light': '0 18px 42px rgba(15,23,42,0.1)',
+          },
+          transitionTimingFunction: {
+            smooth: 'cubic-bezier(.2,.8,.2,1)',
+          },
+          animation: {
+            'orb-1':    'orbMove1 18s ease-in-out infinite',
+            'orb-2':    'orbMove2 22s ease-in-out infinite',
+            'orb-3':    'orbMove3 20s ease-in-out infinite',
+            'orb-4':    'orbMove4 26s ease-in-out infinite',
+            'aurora':   'aurora 14s ease-in-out infinite',
+            'grid-pan': 'gridPan 40s linear infinite',
+            'marquee':  'marqueeScroll 30s linear infinite',
+            'marquee-rev': 'marqueeScrollRev 34s linear infinite',
+          },
+          keyframes: {
+            orbMove1: {
+              '0%,100%': { transform: 'translate(0px, 0px) scale(1)' },
+              '25%':     { transform: 'translate(80px, -60px) scale(1.15)' },
+              '50%':     { transform: 'translate(120px, 40px) scale(0.92)' },
+              '75%':     { transform: 'translate(-40px, 70px) scale(1.1)' },
+            },
+            orbMove2: {
+              '0%,100%': { transform: 'translate(0px, 0px) scale(1)' },
+              '30%':     { transform: 'translate(-100px, 60px) scale(1.12)' },
+              '60%':     { transform: 'translate(60px, -80px) scale(1.08)' },
+              '80%':     { transform: 'translate(-30px, -40px) scale(0.95)' },
+            },
+            orbMove3: {
+              '0%,100%': { transform: 'translate(0px, 0px) scale(1)' },
+              '35%':     { transform: 'translate(70px, -50px) scale(1.1)' },
+              '70%':     { transform: 'translate(-60px, 80px) scale(1.05)' },
+            },
+            orbMove4: {
+              '0%,100%': { transform: 'translate(0px, 0px) scale(1)' },
+              '20%':     { transform: 'translate(-80px, -40px) scale(1.18)' },
+              '55%':     { transform: 'translate(90px, 60px) scale(0.88)' },
+              '80%':     { transform: 'translate(20px, -70px) scale(1.12)' },
+            },
+            aurora: {
+              '0%,100%': { opacity: '0.22', transform: 'scaleX(1) scaleY(1) rotate(-4deg) translateY(0px)' },
+              '33%':     { opacity: '0.38', transform: 'scaleX(1.2) scaleY(1.1) rotate(2deg) translateY(-20px)' },
+              '66%':     { opacity: '0.28', transform: 'scaleX(0.9) scaleY(1.15) rotate(5deg) translateY(15px)' },
+            },
+            gridPan: {
+              '0%':   { backgroundPosition: '0 0' },
+              '100%': { backgroundPosition: '80px 80px' },
+            },
+            marqueeScroll: {
+              '0%':   { transform: 'translateX(0)' },
+              '100%': { transform: 'translateX(-50%)' },
+            },
+            marqueeScrollRev: {
+              '0%':   { transform: 'translateX(-50%)' },
+              '100%': { transform: 'translateX(0)' },
+            },
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ── CSS custom properties for theme switching ── */
+    :root {
+      --bg: #07111f;
+      --bg-2: #0b1628;
+      --surface: rgba(255,255,255,0.06);
+      --surface-2: rgba(255,255,255,0.08);
+      --border: rgba(255,255,255,0.12);
+      --text: #f5f7fb;
+      --muted: #a8b3c7;
+      --accent: #22d3ee;
+      --accent-2: #06b6d4;
+      --accent-3: #67e8f9;
+      --shadow: 0 24px 70px rgba(0,0,0,0.38);
+      --ease: cubic-bezier(.2,.8,.2,1);
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fc;
+      --bg-2: #edf2fb;
+      --surface: rgba(255,255,255,0.75);
+      --surface-2: rgba(255,255,255,0.9);
+      --border: rgba(15,23,42,0.08);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-2: #7c3aed;
+      --accent-3: #0891b2;
+      --shadow: 0 18px 42px rgba(15,23,42,0.1);
+    }
+
+    /* ── Base ── */
+    body {
+      font-family: 'Space Grotesk', Inter, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+
+    /* Reference-inspired type treatment: text only; the existing background remains unchanged. */
+    h1, h2, h3, .font-black, .font-bold { font-family: 'Space Grotesk', Inter, system-ui, sans-serif; }
+    .nav-link, .eyebrow, .filter-btn, .btn, .project-card span, #typewriter,
+    .cursor-blink, .uppercase.tracking-\[0\.2em\] {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .hero-title { font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 700; letter-spacing: -0.065em; line-height: .96; }
+    .hero-greeting {
+      display: block;
+      color: #f7fbff;
+      background: repeating-linear-gradient(0deg, #f7fbff 0 3px, #dce8ed 3px 5px, #f7fbff 5px 7px);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-name {
+      display: block;
+      color: #f7fbff;
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,.24) 0 3px, transparent 3px 6px),
+        linear-gradient(90deg, #73f8ff 0%, #3ef3ff 28%, #0fd8ff 58%, #1db4ff 84%, #1d9cff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 24px rgba(45,190,255,.24);
+    }
+
+    /* ── Glass utility ── */
+    .glass {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    /* ── Scroll progress bar ── */
+    #scrollProgress {
+      position: fixed; top: 0; left: 0; height: 4px; width: 0%;
+      z-index: 9999;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+    }
+
+    /* ── Grid dot overlay (used on bg layer) ── */
+    .bg-grid-dots {
+      background-image: radial-gradient(circle, rgba(110,168,254,0.12) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    [data-theme="light"] .bg-grid-dots {
+      background-image: radial-gradient(circle, rgba(37,99,235,0.08) 1px, transparent 1px);
+    }
+
+    /* ── Custom cursor ── */
+    .cursor-dot, .cursor-ring {
+      position: fixed; top: 0; left: 0; border-radius: 50%;
+      pointer-events: none; z-index: 9998; opacity: 0;
+      transform: translate(-50%,-50%);
+      transition: opacity 0.25s ease;
+      will-change: transform;
+    }
+    .cursor-dot {
+      width: 8px; height: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 18px rgba(110,168,254,0.55);
+    }
+    .cursor-ring {
+      width: 34px; height: 34px;
+      border: 1px solid rgba(110,168,254,0.5);
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(8px);
+    }
+    .cursor-visible .cursor-dot,
+    .cursor-visible .cursor-ring { opacity: 1; }
+    .cursor-ring.hover {
+      transform: translate(-50%,-50%) scale(1.6);
+      border-color: rgba(110,168,254,0.75);
+    }
+    @media (pointer: coarse) {
+      .cursor-dot, .cursor-ring { display: none; }
+    }
+
+    /* ── Reveal animation ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: 0.85s var(--ease); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── Blink cursor ── */
+    .cursor-blink { animation: blink 1s infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* ── Floating cards ── */
+    .float-anim { animation: float 7s ease-in-out infinite; }
+    .float-anim.rev { animation-direction: reverse; }
+    @keyframes float { 50% { transform: translateY(-10px); } }
+
+    /* ── Skill progress bar ── */
+    .bar {
+      height: 10px; border-radius: 999px; margin-top: 8px;
+      background: rgba(255,255,255,0.08); overflow: hidden;
+    }
+    .bar div {
+      height: 100%; border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+    }
+
+    /* ── Nav link underline ── */
+    .nav-link { color: var(--muted); font-weight: 600; transition: 0.25s var(--ease); position: relative; }
+    .nav-link::after {
+      content: ""; position: absolute; left: 0; bottom: -8px;
+      width: 0%; height: 2px; border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.25s var(--ease);
+    }
+    .nav-link:hover, .nav-link.active { color: var(--text); }
+    .nav-link.active::after, .nav-link:hover::after { width: 100%; }
+
+
+    /* ── Btn shimmer ── */
+    .btn { position: relative; overflow: hidden; }
+    .btn::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.18), transparent);
+      transform: translateX(-120%); transition: transform 0.6s var(--ease);
+    }
+    .btn:hover::before { transform: translateX(120%); }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 16px 36px rgba(110,168,254,0.24);
+    }
+    .btn-secondary { background: transparent; border: 1px solid var(--border); color: var(--text); }
+
+    /* ── Profile card decorative pseudo layers ── */
+    .profile-card { isolation: isolate; }
+    .profile-card::before {
+      content: ""; position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(110,168,254,0.25), transparent 22%),
+        radial-gradient(circle at 80% 20%, rgba(155,123,255,0.26), transparent 22%),
+        radial-gradient(circle at 50% 80%, rgba(6,182,212,0.18), transparent 24%);
+      z-index: 0;
+    }
+    .profile-card::after {
+      content: ""; position: absolute; inset: 1px; border-radius: calc(26px - 1px);
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.01));
+      z-index: 0; pointer-events: none;
+    }
+    .profile-card > * { position: relative; z-index: 1; }
+
+    /* ── Case study summary pseudo ── */
+    .case-study-summary::before {
+      content: ""; position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at top right,   rgba(110,168,254,0.17), transparent 24%),
+        radial-gradient(circle at bottom left, rgba(155,123,255,0.16), transparent 28%);
+      pointer-events: none;
+    }
+
+    /* ── Modal media overlay ── */
+    .modal-media::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.42)),
+                  linear-gradient(135deg, transparent, rgba(110,168,254,0.12));
+      pointer-events: none;
+    }
+
+    /* ── Project preview overlays ── */
+    .project-preview::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,0.26));
+    }
+    .preview-one {
+      background:
+        linear-gradient(135deg, rgba(110,168,254,0.55), rgba(155,123,255,0.35)),
+        url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1400&q=80') center/cover;
+    }
+    .preview-two {
+      background:
+        linear-gradient(135deg, rgba(8,15,30,0.08), rgba(155,123,255,0.18)),
+        url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=80') center/cover;
+    }
+    .preview-three {
+      background:
+        linear-gradient(135deg, rgba(6,182,212,0.28), rgba(110,168,254,0.22)),
+        url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=80') center/cover;
+    }
+    .preview-four {
+      background:
+        linear-gradient(135deg, rgba(3,12,24,0.22), rgba(6,182,212,0.30)),
+        url('https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=1400&q=80') center/cover;
+    }
+    .certificate-card, .experience-card { cursor: pointer; transition: transform .25s var(--ease), border-color .25s var(--ease); }
+    .certificate-card:hover, .experience-card:hover { transform: translateY(-5px); border-color: rgba(34,211,238,.6); }
+    .certificate-thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; border: 1px solid var(--border); }
+    .experience-proof { width: min(270px, 100%); aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; border: 1px solid var(--border); margin-top: 2px; }
+    #certificateViewer { position: fixed; inset: 0; z-index: 10050; display: none; padding: 24px; place-items: center; background: rgba(2,6,14,.92); backdrop-filter: blur(14px); }
+    #certificateViewer.open { display: grid; }
+    #certificateViewer img { max-width: min(1280px, 94vw); max-height: 84vh; object-fit: contain; border-radius: 12px; box-shadow: 0 24px 80px rgba(0,0,0,.6); }
+    .certificate-close { position: absolute; top: 20px; right: 22px; z-index: 1; width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(255,255,255,.24); background: rgba(6,17,31,.82); color: #fff; font-size: 1.5rem; cursor: pointer; }
+
+    /* ── Bullet list items ── */
+    .bullet-list li { position: relative; padding-left: 16px; line-height: 1.55; color: var(--muted); }
+    .bullet-list li::before { content: "•"; position: absolute; left: 0; color: var(--accent); }
+
+    /* ── Header theme-aware bg ── */
+    .header-bg { background: rgba(5,10,20,0.42); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    [data-theme="light"] .header-bg { background: rgba(246,248,252,0.74); border-bottom: 1px solid rgba(15,23,42,0.06); }
+
+    /* ── To-top button ── */
+    #toTop {
+      position: fixed; right: 22px; bottom: 22px;
+      width: 48px; height: 48px; border-radius: 999px; border: 0;
+      color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: var(--shadow); opacity: 0; transform: translateY(16px);
+      pointer-events: none; transition: 0.25s var(--ease); z-index: 1001; cursor: pointer;
+    }
+    #toTop.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+    /* ── Mobile nav ── */
+    #navLinks {
+      display: flex; align-items: center; gap: 26px; list-style: none;
+    }
+    @media (max-width: 768px) {
+      #navLinks {
+        position: absolute; top: 76px; left: 16px; right: 16px;
+        flex-direction: column; gap: 14px; padding: 20px;
+        border-radius: 20px; background: var(--bg-2);
+        border: 1px solid var(--border); box-shadow: var(--shadow);
+        display: none;
+      }
+      #navLinks.show { display: flex; }
+      .menu-toggle { display: flex !important; }
+    }
+
+    /* ── Input focus ring ── */
+    input:focus, textarea:focus {
+      border-color: rgba(110,168,254,0.65) !important;
+      box-shadow: 0 0 0 4px rgba(110,168,254,0.12);
+      outline: none;
+    }
+    input::placeholder, textarea::placeholder { color: var(--muted); }
+
+    /* ── Marquee ── */
+    .marquee-outer {
+      position: relative;
+      overflow: hidden;
+    }
+    .marquee-outer::before,
+    .marquee-outer::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 140px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .marquee-outer::before { left: 0; background: linear-gradient(to right, var(--bg), transparent); }
+    .marquee-outer::after  { right: 0; background: linear-gradient(to left,  var(--bg), transparent); }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+    }
+    .marquee-track:hover { animation-play-state: paused !important; }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      padding: 9px 18px;
+      margin: 0 6px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .marquee-item:hover { color: var(--accent); border-color: rgba(110,168,254,0.45); }
+    .marquee-dot {
+      width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+    .marquee-accent { color: var(--accent); }
+
+    /* ── Case-tab / filter-btn active gradient ── */
+    .case-tab.active, .filter-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: transparent; color: #fff;
+    }
+    .case-study-card.active {
+      background: linear-gradient(135deg, rgba(110,168,254,0.16), rgba(155,123,255,0.16));
+      border-color: rgba(110,168,254,0.4);
+    }
+    /* ── Neon card animation (applies to projects, case studies, experience, certificates) ── */
+    :root {
+      --card-glow-opacity: 0.18;
+      --card-glow-blur: 26px;
+      --card-accent-size: 52px;
+      --card-outline-opacity: 1;
+      --card-hover-translate: -12px;
+      --card-hover-scale: 1.02;
+      --card-shadow: 0 40px 120px rgba(110,168,254,0.12);
+    }
+
+    .project-card,
+    .certificate-card,
+    .experience-card,
+    .case-study-card,
+    .case-study-summary {
+      position: relative;
+      overflow: visible;
+      border-radius: inherit;
+      transition: transform .36s var(--ease), box-shadow .36s var(--ease), border-color .36s var(--ease);
+    }
+
+    .project-card::before,
+    .certificate-card::before,
+    .experience-card::before,
+    .case-study-card::before,
+    .case-study-summary::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: inherit;
+      background: linear-gradient(120deg, rgba(110,168,254,var(--card-glow-opacity)), rgba(155,123,255,calc(var(--card-glow-opacity) - 0.02)), rgba(6,182,212,calc(var(--card-glow-opacity) - 0.04)));
+      filter: blur(var(--card-glow-blur));
+      opacity: 0;
+      transform: scale(.98);
+      transition: opacity .36s var(--ease), transform .36s var(--ease);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .project-card::after,
+    .certificate-card::after,
+    .experience-card::after,
+    .case-study-card::after,
+    .case-study-summary::after {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: conic-gradient(from 180deg at 50% 50%, rgba(110,168,254,0.28), rgba(155,123,255,0.28), rgba(6,182,212,0.24), rgba(110,168,254,0.28));
+      -webkit-mask: linear-gradient(#000, #000) content-box;
+      mask: linear-gradient(#000, #000) content-box;
+      opacity: 0;
+      transition: opacity .36s var(--ease), transform .36s var(--ease);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .project-card > *, .certificate-card > *, .experience-card > *, .case-study-card > *, .case-study-summary > * { position: relative; z-index: 1; }
+
+    .project-card:hover,
+    .certificate-card:hover,
+    .experience-card:hover,
+    .case-study-card:hover,
+    .case-study-summary:hover {
+      transform: translateY(var(--card-hover-translate)) scale(var(--card-hover-scale));
+      box-shadow: var(--card-shadow);
+      border-color: rgba(110,168,254,0.28);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+    }
+    @media (max-width: 1080px) {
+      .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 768px) {
+      .skills-grid { grid-template-columns: 1fr; }
+    }
+    .skill-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform .32s var(--ease), box-shadow .32s var(--ease), opacity .32s var(--ease), filter .32s var(--ease);
+      z-index: 1;
+      background: rgba(10, 18, 32, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03), 0 28px 70px rgba(0, 0, 0, 0.18);
+    }
+    .skill-card::before,
+    .skill-card::after {
+      content: '';
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.9;
+      transition: opacity .32s var(--ease), transform .32s var(--ease), box-shadow .32s var(--ease);
+    }
+    .skill-card::before {
+      top: 18px;
+      left: 18px;
+      width: 56px;
+      height: 4px;
+      border-radius: 999px;
+    }
+    .skill-card::after {
+      bottom: 18px;
+      right: 18px;
+      width: 4px;
+      height: 56px;
+      border-radius: 999px;
+    }
+    .skill-card[data-skill="uiux"]::before { background: linear-gradient(90deg, rgba(239, 68, 68, 1), rgba(239, 68, 68, 0)); }
+    .skill-card[data-skill="uiux"]::after { background: linear-gradient(180deg, rgba(239, 68, 68, 1), rgba(239, 68, 68, 0)); }
+    .skill-card[data-skill="dev"]::before { background: linear-gradient(90deg, rgba(56, 189, 248, 1), rgba(56, 189, 248, 0)); }
+    .skill-card[data-skill="dev"]::after { background: linear-gradient(180deg, rgba(56, 189, 248, 1), rgba(56, 189, 248, 0)); }
+    .skill-card[data-skill="tools"]::before { background: linear-gradient(90deg, rgba(250, 204, 21, 1), rgba(250, 204, 21, 0)); }
+    .skill-card[data-skill="tools"]::after { background: linear-gradient(180deg, rgba(250, 204, 21, 1), rgba(250, 204, 21, 0)); }
+    .skill-card[data-skill="workflow"]::before { background: linear-gradient(90deg, rgba(34, 197, 94, 1), rgba(34, 197, 94, 0)); }
+    .skill-card[data-skill="workflow"]::after { background: linear-gradient(180deg, rgba(34, 197, 94, 1), rgba(34, 197, 94, 0)); }
+    .skill-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 42px 90px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      z-index: 10;
+    }
+    .skill-card:hover::before,
+    .skill-card:hover::after {
+      opacity: 1;
+      transform: scale(1.03);
+      box-shadow: 0 0 32px rgba(255, 255, 255, 0.14);
+    }
+    .skills-grid:hover .skill-card:not(:hover) {
+      transform: translateY(0) scale(0.96);
+      opacity: 0.68;
+      filter: blur(0.24px) contrast(0.92);
+    }
+    .skill-card h3 {
+      transition: color .28s var(--ease);
+      color: #f8fafc;
+    }
+    .skill-card:hover h3 { color: #fff; }
+    .skill-card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 1rem; }
+    .skill-tag-dot { width: 14px; height: 14px; border-radius: 999px; box-shadow: 0 0 18px rgba(255,255,255,0.12); }
+    .skill-tag-dot--red { background: #f87171; }
+    .skill-tag-dot--cyan { background: #38bdf8; }
+    .skill-tag-dot--yellow { background: #facc15; }
+    .skill-tag-dot--green { background: #34d399; }
+    .skill-card-line { height: 1px; background: rgba(255,255,255,0.08); margin-bottom: 1.4rem; }
+    .skill-pill-grid { display: grid; gap: 10px; }
+    .skill-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+      color: #e2e8f0;
+      font-size: 0.95rem;
+      line-height: 1.25;
+      transition: transform .22s var(--ease), box-shadow .22s var(--ease), background .22s var(--ease);
+      white-space: nowrap;
+    }
+    .skill-pill:hover { transform: translateY(-2px); background: rgba(255,255,255,0.08); box-shadow: 0 14px 28px rgba(0,0,0,0.18); }
+
+    .project-card:hover::before,
+    .certificate-card:hover::before,
+    .experience-card:hover::before,
+    .case-study-card:hover::before,
+    .case-study-summary:hover::before {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .project-card:hover::after,
+    .certificate-card:hover::after,
+    .experience-card:hover::after,
+    .case-study-card:hover::after,
+    .case-study-summary:hover::after {
+      opacity: var(--card-outline-opacity);
+      transform: scale(1);
+    }
+
+    /* Reduced motion support */
+    @media (prefers-reduced-motion: reduce) {
+      .project-card,
+      .certificate-card,
+      .experience-card,
+      .case-study-card,
+      .case-study-summary {
+        transition: none !important;
+      }
+      .project-card:hover,
+      .certificate-card:hover,
+      .experience-card:hover,
+      .case-study-card:hover,
+      .case-study-summary:hover {
+        transform: none !important;
+        box-shadow: none !important;
+      }
+      .project-card::before,
+      .certificate-card::before,
+      .experience-card::before,
+      .case-study-card::before,
+      .case-study-summary::before,
+      .project-card::after,
+      .certificate-card::after,
+      .experience-card::after,
+      .case-study-card::after,
+      .case-study-summary::after {
+        transition: none !important; opacity: 0 !important; transform: none !important;
+      }    }
+    /* ── Contact section styles (matching provided layout) ── */
+    .contact-hero { text-align: center; }
+    .contact-eyebrow { color: var(--accent); font-weight:700; letter-spacing:0.18em; text-transform:uppercase; }
+    .contact-title { font-size: clamp(2.6rem,6vw,4.2rem); font-weight:800; color:var(--text); margin-top:6px; }
+    .contact-sub { color:var(--muted); max-width:70ch; margin: 14px auto 28px; }
+
+    .contact-panel { position: relative; max-width: 980px; margin: 0 auto; padding: 44px 40px 38px; border-radius: 30px; background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 0 0 1px rgba(110,168,254,0.08), inset 0 0 0 1px rgba(255,255,255,0.05), 0 34px 110px rgba(6,182,212,0.07); overflow: hidden; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+    .contact-panel::before { content: ''; position: absolute; inset: 0; border-radius: 30px; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(110,168,254,0.12); }
+
+    .contact-form-card { max-width:100%; margin: 0 0 36px; border-radius:18px; padding:34px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); box-shadow: 0 24px 70px rgba(0,0,0,0.16); }
+    .contact-form-row { display:flex; gap:20px; }
+    .contact-form-row > div { min-width:0; }
+    .contact-input { width:100%; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.04); color:var(--text); padding:14px 16px; border-radius:10px; }
+    .contact-label { display:block; font-size:0.74rem; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:0.14em; margin-bottom:10px; }
+    .contact-textarea { display:block; width:100%; box-sizing:border-box; min-height:170px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background:rgba(0,0,0,0.12); color:var(--text); padding:14px 16px; border-radius:10px; border:1px solid rgba(255,255,255,0.04); }
+
+    .transmit-btn {
+      display:block; width:100%; padding:22px 26px; text-align:center; border-radius:12px; font-weight:800; letter-spacing:0.14em;
+      background:transparent; color:var(--text); border:2px solid rgba(34,211,238,0.14);
+      box-shadow: 0 8px 36px rgba(34,211,238,0.05), 0 0 0 4px rgba(6,182,212,0.02) inset;
+      transition: transform .18s var(--ease), box-shadow .18s var(--ease), border-color .18s var(--ease);
+    }
+    .transmit-btn:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 18px 60px rgba(6,182,212,0.08); }
+
+    .contact-info-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; width:100%; margin:0; padding:0; }
+    .contact-info-grid.reveal { position: relative; z-index: 1; }
+    .contact-card { display:flex; gap:14px; align-items:center; padding:18px; border-radius:12px; background:rgba(255,255,255,0.02); border:1px solid var(--border); }
+    .contact-card .icon-box { width:56px; height:56px; min-width:56px; border-radius:14px; display:grid; place-items:center; justify-items:center; align-items:center; background:linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.04); font-size:1.35rem; line-height:1; text-align:center; }
+    .contact-card .meta { display:flex; flex-direction:column; justify-content:center; }
+    .contact-card .meta .label { font-size:0.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.12em; font-weight:700; }
+    .contact-card .meta .value { color:var(--text); font-weight:600; }
+    a.contact-card { display:flex; gap:14px; align-items:center; padding:18px; border-radius:12px; background:rgba(255,255,255,0.02); border:1px solid var(--border); text-decoration:none; color:inherit; }
+
+    /* Interactive grow + glow for key contact cards */
+    .contact-card.interactive { transition: transform .22s cubic-bezier(.2,.9,.2,1), box-shadow .22s cubic-bezier(.2,.9,.2,1), border-color .18s ease; will-change: transform; cursor: pointer; position:relative; overflow:visible; }
+    .contact-card.interactive .icon-box { transition: transform .22s cubic-bezier(.2,.9,.2,1), box-shadow .22s cubic-bezier(.2,.9,.2,1); }
+    .contact-card.interactive:hover { transform: translateY(-6px) scale(1.035); box-shadow: 0 18px 48px rgba(2,6,23,0.6), 0 0 28px var(--accent); border-color: var(--accent); }
+    .contact-card.interactive:hover .icon-box { transform: translateY(-2px) scale(1.08); }
+
+    .contact-card[data-type="email"]:hover .icon-box { background: linear-gradient(135deg, rgba(6,182,212,0.18), rgba(6,182,212,0.08)); box-shadow: 0 8px 30px rgba(6,182,212,0.35), 0 0 24px rgba(6,182,212,0.28); }
+    .contact-card[data-type="email"]:hover .meta .label,
+    .contact-card[data-type="email"]:hover .meta .value { color: rgba(6,182,212,0.95); }
+
+    .contact-card[data-type="behance"]:hover .icon-box { background: linear-gradient(135deg, rgba(155,123,255,0.18), rgba(155,123,255,0.08)); box-shadow: 0 8px 30px rgba(155,123,255,0.35), 0 0 24px rgba(155,123,255,0.28); }
+    .contact-card[data-type="behance"]:hover .meta .label,
+    .contact-card[data-type="behance"]:hover .meta .value { color: rgba(155,123,255,0.95); }
+
+    .contact-card[data-type="linkedin"]:hover .icon-box { background: linear-gradient(135deg, rgba(249,209,71,0.18), rgba(249,209,71,0.08)); box-shadow: 0 8px 30px rgba(249,209,71,0.35), 0 0 24px rgba(249,209,71,0.28); }
+    .contact-card[data-type="linkedin"]:hover .meta .label,
+    .contact-card[data-type="linkedin"]:hover .meta .value { color: rgba(249,209,71,0.95); }
+
+    .contact-card[data-type="github"]:hover .icon-box { background: linear-gradient(135deg, rgba(52,211,153,0.18), rgba(52,211,153,0.08)); box-shadow: 0 8px 30px rgba(52,211,153,0.35), 0 0 24px rgba(52,211,153,0.28); }
+    .contact-card[data-type="github"]:hover .meta .label,
+    .contact-card[data-type="github"]:hover .meta .value { color: rgba(52,211,153,0.95); }
+
+    /* Slightly stronger focus state for keyboard users */
+    .contact-card.interactive:focus-within { transform: translateY(-4px) scale(1.02); box-shadow: 0 12px 36px rgba(2,6,23,0.55), 0 0 20px var(--accent); outline: none; }
+
+    /* neon halo around the card (fades in on hover) */
+    .contact-card.interactive::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 14px;
+      pointer-events: none;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.35), 0 0 30px rgba(0,0,0,0.2);
+      opacity: 0; transition: opacity .24s ease, transform .24s ease;
+      transform: scale(0.98);
+    }
+    .contact-card.interactive:hover::before { opacity: 1; transform: scale(1); }
+
+    /* per-type colored glow and icon accents */
+    .contact-card[data-type="email"] .icon-box { background: linear-gradient(135deg, rgba(6,182,212,0.10), rgba(6,182,212,0.04)); border-color: rgba(6,182,212,0.18); }
+    .contact-card[data-type="email"]::before { box-shadow: 0 16px 48px rgba(6,182,212,0.06), 0 0 28px rgba(6,182,212,0.08); }
+
+    .contact-card[data-type="behance"] .icon-box { background: linear-gradient(135deg, rgba(155,123,255,0.10), rgba(155,123,255,0.03)); border-color: rgba(155,123,255,0.18); }
+    .contact-card[data-type="behance"]::before { box-shadow: 0 16px 48px rgba(155,123,255,0.06), 0 0 28px rgba(155,123,255,0.08); }
+
+    .contact-card[data-type="linkedin"] .icon-box { background: linear-gradient(135deg, rgba(249,209,71,0.09), rgba(249,209,71,0.02)); border-color: rgba(249,209,71,0.14); }
+    .contact-card[data-type="linkedin"]::before { box-shadow: 0 16px 48px rgba(249,209,71,0.05), 0 0 28px rgba(249,209,71,0.07); }
+
+    .contact-card[data-type="github"] .icon-box { background: linear-gradient(135deg, rgba(52,211,153,0.09), rgba(52,211,153,0.02)); border-color: rgba(52,211,153,0.14); }
+    .contact-card[data-type="github"]::before { box-shadow: 0 16px 48px rgba(52,211,153,0.05), 0 0 28px rgba(52,211,153,0.07); }
+
+    /* icon inner ring accent */
+    .contact-card .icon-box::after { content: ''; width:42px; height:42px; border-radius:8px; position:absolute; inset: 7px; box-shadow: inset 0 0 0 2px rgba(255,255,255,0.02); }
+
+    @media (max-width: 880px) {
+      .contact-form-row { flex-direction:column; }
+      .contact-info-grid { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+
+<body>
+  <!-- ── MOTION BACKGROUND ── -->
+  <div class="fixed inset-0 pointer-events-none z-0" aria-hidden="true">
+    <!-- Layer 1: main animated canvas -->
+    <canvas id="motionCanvas" class="absolute inset-0 w-full h-full"></canvas>
+    <!-- Layer 2: particle + network canvas -->
+    <canvas id="particleCanvas" class="absolute inset-0 w-full h-full"></canvas>
+    <!-- Layer 3: dot grid -->
+    <div class="absolute inset-0 opacity-[0.045]"
+         style="background-image: radial-gradient(circle, rgba(110,168,254,0.7) 1px, transparent 1px); background-size: 44px 44px;"></div>
+    <!-- Layer 4: edge vignette -->
+    <div class="absolute inset-0" style="background: radial-gradient(ellipse at 50% 40%, transparent 30%, rgba(3,6,15,0.82) 100%)"></div>
+    <!-- Layer 5: film grain -->
+    <div class="absolute inset-0 opacity-[0.028]"
+         style="background-image:url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><filter id=%22n%22><feTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%224%22 stitchTiles=%22stitch%22/></filter><rect width=%22200%22 height=%22200%22 filter=%22url(%23n)%22/></svg>');background-size:180px 180px;"></div>
+  </div>
+
+  <script>
+  /* ═══════════════════════════════════════════════
+     LAYER 1 — Animated orbs + aurora + base
+  ═══════════════════════════════════════════════ */
+  (function() {
+    const canvas = document.getElementById('motionCanvas');
+    const ctx    = canvas.getContext('2d');
+
+    let W, H;
+    function resize() {
+      W = canvas.width  = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const orbs = [
+      { x:0.14, y:0.10, r:0.50, color:[110,168,254], speed:0.00010, phase:0.0,  ax:0.20, ay:0.16 },
+      { x:0.82, y:0.16, r:0.52, color:[155,123,255], speed:0.00008, phase:2.1,  ax:0.24, ay:0.20 },
+      { x:0.50, y:0.80, r:0.44, color:[6,182,212],   speed:0.00010, phase:4.2,  ax:0.18, ay:0.22 },
+      { x:0.88, y:0.68, r:0.34, color:[99,102,241],  speed:0.00007, phase:1.0,  ax:0.26, ay:0.16 },
+      { x:0.08, y:0.72, r:0.32, color:[236,72,153],  speed:0.00012, phase:3.3,  ax:0.16, ay:0.24 },
+      { x:0.54, y:0.34, r:0.28, color:[52,211,153],  speed:0.00009, phase:5.1,  ax:0.22, ay:0.18 },
+    ];
+
+    // Mouse-reactive target for subtle orb nudge
+    let mx = 0.5, my = 0.5;
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX / window.innerWidth;
+      my = e.clientY / window.innerHeight;
+    });
+
+    let t = 0;
+    function draw(ts) {
+      t = ts;
+      ctx.clearRect(0, 0, W, H);
+
+      // Deep base gradient
+      const base = ctx.createRadialGradient(W*0.5, H*0.08, 0, W*0.5, H*0.5, H*1.1);
+      base.addColorStop(0,   '#0d1b35');
+      base.addColorStop(0.4, '#07111f');
+      base.addColorStop(1,   '#020509');
+      ctx.fillStyle = base;
+      ctx.fillRect(0, 0, W, H);
+
+      // Draw orbs with slight mouse parallax
+      orbs.forEach((o, i) => {
+        const parallax = (i % 2 === 0 ? 1 : -1) * 0.03;
+        const cx = (o.x + Math.sin(t * o.speed + o.phase)        * o.ax + (mx - 0.5) * parallax) * W;
+        const cy = (o.y + Math.cos(t * o.speed + o.phase + 1.57) * o.ay + (my - 0.5) * parallax) * H;
+        const radius = o.r * Math.min(W, H);
+
+        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+        const [r, gb, b] = o.color;
+        g.addColorStop(0,    `rgba(${r},${gb},${b},0.60)`);
+        g.addColorStop(0.30, `rgba(${r},${gb},${b},0.32)`);
+        g.addColorStop(0.60, `rgba(${r},${gb},${b},0.10)`);
+        g.addColorStop(1,    `rgba(${r},${gb},${b},0)`);
+
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+
+      // Layered aurora bands
+      drawAurora(t, W, H, ctx,
+        0.06 + Math.sin(t * 0.00007) * 0.05,
+        0.28 + Math.cos(t * 0.00005) * 0.05,
+        [[110,168,254,0.10],[155,123,255,0.13],[6,182,212,0.08]]
+      );
+      drawAurora(t, W, H, ctx,
+        0.55 + Math.sin(t * 0.00005 + 1.2) * 0.06,
+        0.22 + Math.cos(t * 0.00006 + 0.8) * 0.05,
+        [[155,123,255,0.07],[6,182,212,0.09],[99,102,241,0.06]]
+      );
+
+      requestAnimationFrame(draw);
+    }
+
+    function drawAurora(t, W, H, ctx, yFrac, hFrac, stops) {
+      const aY = H * yFrac;
+      const aH = H * hFrac;
+      const grad = ctx.createLinearGradient(0, aY, 0, aY + aH);
+      grad.addColorStop(0, 'rgba(0,0,0,0)');
+      stops.forEach(([r,g,b,a], i) => {
+        const pulse = a + Math.sin(t * 0.00007 + i) * (a * 0.35);
+        grad.addColorStop((i + 1) / (stops.length + 1), `rgba(${r},${g},${b},${pulse})`);
+      });
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, aY, W, aH);
+      ctx.restore();
+    }
+
+    requestAnimationFrame(draw);
+  })();
+
+  /* ═══════════════════════════════════════════════
+     LAYER 2 — Floating particles + connecting lines
+  ═══════════════════════════════════════════════ */
+  (function() {
+    const canvas = document.getElementById('particleCanvas');
+    const ctx    = canvas.getContext('2d');
+
+    let W, H;
+    function resize() {
+      W = canvas.width  = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+      initParticles();
+    }
+
+    // Mouse tracking
+    let mouse = { x: -9999, y: -9999 };
+    document.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+    document.addEventListener('mouseleave', () => { mouse.x = -9999; mouse.y = -9999; });
+
+    const COUNT = Math.min(72, Math.floor(window.innerWidth / 18));
+    const CONNECT_DIST = 130;
+    const MOUSE_DIST   = 160;
+
+    const PALETTE = [
+      [110, 168, 254],
+      [155, 123, 255],
+      [6,   182, 212],
+      [99,  102, 241],
+      [52,  211, 153],
+    ];
+
+    let particles = [];
+
+    function initParticles() {
+      particles = [];
+      for (let i = 0; i < COUNT; i++) {
+        const col = PALETTE[i % PALETTE.length];
+        particles.push({
+          x:    Math.random() * W,
+          y:    Math.random() * H,
+          vx:   (Math.random() - 0.5) * 0.35,
+          vy:   (Math.random() - 0.5) * 0.35,
+          r:    Math.random() * 1.6 + 0.7,
+          col,
+          pulse: Math.random() * Math.PI * 2,
+          pulseSpeed: 0.012 + Math.random() * 0.012,
+        });
+      }
+    }
+
+    function drawFrame() {
+      ctx.clearRect(0, 0, W, H);
+
+      // Update + draw particles
+      particles.forEach(p => {
+        // Gentle mouse repulsion
+        const dx = p.x - mouse.x;
+        const dy = p.y - mouse.y;
+        const d  = Math.sqrt(dx * dx + dy * dy);
+        if (d < MOUSE_DIST) {
+          const force = (MOUSE_DIST - d) / MOUSE_DIST * 0.4;
+          p.vx += (dx / d) * force;
+          p.vy += (dy / d) * force;
+        }
+
+        // Speed damping
+        p.vx *= 0.988;
+        p.vy *= 0.988;
+        // Minimum drift so they never fully stop
+        if (Math.abs(p.vx) < 0.05) p.vx += (Math.random() - 0.5) * 0.06;
+        if (Math.abs(p.vy) < 0.05) p.vy += (Math.random() - 0.5) * 0.06;
+
+        p.x += p.vx;
+        p.y += p.vy;
+        p.pulse += p.pulseSpeed;
+
+        // Wrap edges
+        if (p.x < 0) p.x = W;
+        if (p.x > W) p.x = 0;
+        if (p.y < 0) p.y = H;
+        if (p.y > H) p.y = 0;
+
+        const alpha = 0.45 + Math.sin(p.pulse) * 0.25;
+        const [r, g, b] = p.col;
+
+        // Glow halo
+        const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5);
+        glow.addColorStop(0, `rgba(${r},${g},${b},${alpha * 0.5})`);
+        glow.addColorStop(1, `rgba(${r},${g},${b},0)`);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * 5, 0, Math.PI * 2);
+        ctx.fillStyle = glow;
+        ctx.fill();
+
+        // Core dot
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${r},${g},${b},${alpha})`;
+        ctx.fill();
+      });
+
+      // Draw connecting lines
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const a = particles[i], b = particles[j];
+          const dx = a.x - b.x, dy = a.y - b.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < CONNECT_DIST) {
+            const opacity = (1 - dist / CONNECT_DIST) * 0.18;
+            const [r, g, bv] = a.col;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = `rgba(${r},${g},${bv},${opacity})`;
+            ctx.lineWidth = 0.7;
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Mouse proximity highlight lines
+      particles.forEach(p => {
+        const dx = p.x - mouse.x, dy = p.y - mouse.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < MOUSE_DIST * 1.2) {
+          const opacity = (1 - dist / (MOUSE_DIST * 1.2)) * 0.32;
+          const [r, g, b] = p.col;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = `rgba(${r},${g},${b},${opacity})`;
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        }
+      });
+
+      requestAnimationFrame(drawFrame);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    drawFrame();
+  })();
+  </script>
+
+  <!-- Custom cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Scroll progress -->
+  <div id="scrollProgress"></div>
+
+  <!-- ── HEADER ── -->
+  <header class="header-bg sticky top-0 z-[1000] backdrop-blur-lg">
+    <nav class="header-nav w-[min(1180px,calc(100%-32px))] mx-auto h-[78px] flex items-center justify-between gap-4 relative">
+      <a href="#home" class="text-[1.4rem] font-black tracking-[-0.04em]" style="color:var(--text)">
+        GOWTHAM<span style="color:var(--accent)">.exe</span>
+      </a>
+
+      <div class="flex items-center gap-2.5 ml-auto">
+        <button id="themeToggle" aria-label="Toggle theme"
+          class="btn w-11 h-11 rounded-full grid place-items-center border transition-transform hover:-translate-y-0.5"
+          style="background:var(--surface);border-color:var(--border);color:var(--text)">
+          <span class="theme-icon">☾</span>
+        </button>
+        <button id="menuToggle" aria-label="Open menu"
+          class="menu-toggle hidden w-11 h-11 bg-transparent border-0 flex-col justify-center gap-[5px] p-0 cursor-pointer">
+          <span class="block w-6 h-0.5 rounded-full" style="background:var(--text)"></span>
+          <span class="block w-6 h-0.5 rounded-full" style="background:var(--text)"></span>
+          <span class="block w-6 h-0.5 rounded-full" style="background:var(--text)"></span>
+        </button>
+      </div>
+
+      <ul id="navLinks">
+        <li><a href="#home"         class="nav-link active">Home</a></li>
+        <li><a href="#about"        class="nav-link">About</a></li>
+        <li><a href="#skills"       class="nav-link">Skills</a></li>
+        <li><a href="#case-studies" class="nav-link">Case Studies</a></li>
+        <li><a href="#projects"     class="nav-link">Projects</a></li>
+        <li><a href="#experience"   class="nav-link">Experience</a></li>
+        <li><a href="#contact"      class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ── HERO ── -->
+    <section class="pt-14 relative z-[1] py-[110px]" id="home">
+      <div class="w-[min(1180px,calc(100%-32px))] mx-auto grid grid-cols-[1.08fr_0.92fr] md:grid-cols-2 max-md:grid-cols-1 items-center gap-10">
+
+        <!-- Left -->
+        <div class="relative z-[2] reveal">
+          <p class="uppercase tracking-[0.2em] text-xs font-extrabold mb-3" style="color:var(--accent)">Final Year CSE Student</p>
+          <h1 class="hero-title text-[clamp(3.2rem,6vw,6rem)] mb-3.5" style="color:var(--text)">
+            <span class="hero-greeting">Hi, I'm</span>
+            <span class="hero-name">Gowtham.M</span>
+          </h1>
+          <div class="min-h-[52px] text-[clamp(1.2rem,2vw,1.7rem)] mb-4" style="color:var(--muted)">
+            <span id="typewriter"></span><span class="cursor-blink">|</span>
+          </div>
+          <p class="max-w-[62ch] text-[1.05rem] mb-8" style="color:var(--muted); line-height:1.75">
+            I design intuitive digital experiences and build scalable web applications that solve real-world problems.
+          </p>
+          <div class="flex flex-wrap gap-3.5">
+            <a href="#projects" class="btn btn-primary magnetic inline-flex items-center justify-center px-6 py-3.5 rounded-full font-bold transition-transform">View Projects</a>
+            <a href="resume.pdf" class="btn btn-secondary magnetic inline-flex items-center justify-center px-6 py-3.5 rounded-full font-bold transition-transform" download>Download Resume</a>
+          </div>
+          <div class="flex gap-3 mt-7 flex-wrap">
+            <a href="https://www.linkedin.com/in/gowtham-m-303ab2372" target="_blank" rel="noopener" aria-label="LinkedIn" class="magnetic w-[42px] h-[42px] rounded-full grid place-items-center font-extrabold border transition-transform hover:-translate-y-0.5 hover:border-[rgba(110,168,254,0.5)]" style="border-color:var(--border);background:var(--surface)">in</a>
+            <a href="https://github.com/gowtham0195" target="_blank" rel="noopener" aria-label="GitHub"   class="magnetic w-[42px] h-[42px] rounded-full grid place-items-center font-extrabold border transition-transform hover:-translate-y-0.5 hover:border-[rgba(110,168,254,0.5)]" style="border-color:var(--border);background:var(--surface)">GH</a>
+            <a href="https://www.behance.net/gowthammuthu2" target="_blank" rel="noopener" aria-label="Behance"  class="magnetic w-[42px] h-[42px] rounded-full grid place-items-center font-extrabold border transition-transform hover:-translate-y-0.5 hover:border-[rgba(110,168,254,0.5)]" style="border-color:var(--border);background:var(--surface)">Be</a>
+            <a href="mailto:gowthammuthu0195@gmail.com" aria-label="Email" class="magnetic w-[42px] h-[42px] rounded-full grid place-items-center font-extrabold border transition-transform hover:-translate-y-0.5 hover:border-[rgba(110,168,254,0.5)]" style="border-color:var(--border);background:var(--surface)">@</a>
+          </div>
+        </div>
+
+        <!-- Right – profile card -->
+        <div class="relative min-h-[560px] max-md:min-h-0 z-[1] reveal">
+          <div class="profile-card glass rounded-[26px] p-8 min-h-[560px] overflow-hidden grid place-items-center text-center">
+            <div class="w-[168px] h-[168px] rounded-full grid place-items-center mb-5 relative z-[1]"
+                 style="background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 0 0 10px rgba(110,168,254,0.09),0 0 50px rgba(155,123,255,0.18)">
+              <span class="text-[4.2rem] font-black text-white tracking-[-0.06em]">G</span>
+            </div>
+            <h3 class="text-xl font-bold" style="color:var(--text)">UI/UX Designer</h3>
+            <p style="color:var(--muted)">Full Stack Developer • Graphics Designer</p>
+            <div class="flex gap-2.5 flex-wrap justify-center mt-4">
+              <span class="px-3 py-2 rounded-full text-sm border" style="background:rgba(255,255,255,0.08);border-color:var(--border);color:var(--text)">Figma</span>
+              <span class="px-3 py-2 rounded-full text-sm border" style="background:rgba(255,255,255,0.08);border-color:var(--border);color:var(--text)">HTML</span>
+              <span class="px-3 py-2 rounded-full text-sm border" style="background:rgba(255,255,255,0.08);border-color:var(--border);color:var(--text)">CSS</span>
+              <span class="px-3 py-2 rounded-full text-sm border" style="background:rgba(255,255,255,0.08);border-color:var(--border);color:var(--text)">JavaScript</span>
+            </div>
+            <div class="grid grid-cols-3 gap-3 w-full mt-8">
+              <div class="p-3.5 rounded-[18px] border text-center" style="background:rgba(255,255,255,0.06);border-color:var(--border)">
+                <strong class="block text-xl" style="color:var(--text)">3+</strong>
+                <span style="color:var(--muted);font-size:0.85rem">Projects</span>
+              </div>
+              <div class="p-3.5 rounded-[18px] border text-center" style="background:rgba(255,255,255,0.06);border-color:var(--border)">
+                <strong class="block text-xl" style="color:var(--text)">7+</strong>
+                <span style="color:var(--muted);font-size:0.85rem">Tools</span>
+              </div>
+              <div class="p-3.5 rounded-[18px] border text-center" style="background:rgba(255,255,255,0.06);border-color:var(--border)">
+                <strong class="block text-xl" style="color:var(--text)">4th</strong>
+                <span style="color:var(--muted);font-size:0.85rem">Year</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── HERO MARQUEE (after hero) ── -->
+    <div class="marquee-outer py-5 relative z-[1]" style="border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+      <div class="marquee-track animate-marquee">
+        <span class="marquee-item"><span class="marquee-dot"></span>UI/UX Design</span>
+        <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>Figma</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Wireframing</span>
+        <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>Prototyping</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>HTML &amp; CSS</span>
+        <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>JavaScript</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Java &amp; JSP</span>
+        <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>MySQL</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Design Systems</span>
+        <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>Adobe XD</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>User Research</span>
+        <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>Responsive Design</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Full Stack Dev</span>
+        <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>Git &amp; GitHub</span>
+        <!-- duplicate for seamless loop -->
+        <span class="marquee-item"><span class="marquee-dot"></span>UI/UX Design</span>
+        <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>Figma</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Wireframing</span>
+        <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>Prototyping</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>HTML &amp; CSS</span>
+        <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>JavaScript</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Java &amp; JSP</span>
+        <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>MySQL</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Design Systems</span>
+        <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>Adobe XD</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>User Research</span>
+        <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>Responsive Design</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Full Stack Dev</span>
+        <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>Git &amp; GitHub</span>
+      </div>
+    </div>
+
+    <!-- ── ABOUT ── -->
+    <section class="py-[110px] max-md:py-[78px] relative" id="about">
+      <div class="w-[min(1180px,calc(100%-32px))] mx-auto">
+        <div class="mb-8 reveal">
+          <p class="uppercase tracking-[0.2em] text-xs font-extrabold mb-3" style="color:var(--accent)">About Me</p>
+          <h2 class="text-[clamp(2.1rem,4vw,3.5rem)] leading-[1.05] font-black max-w-[12ch]" style="color:var(--text)">Designing experiences, building products.</h2>
+        </div>
+        <div class="grid grid-cols-2 max-md:grid-cols-1 gap-6">
+
+          <!-- Bio text -->
+          <div class="glass rounded-[26px] p-7 grid gap-4 reveal">
+            <p style="color:var(--muted);line-height:1.75">
+              I'm a passionate final-year Computer Science Engineering student with a strong interest in UI/UX design, Graphic Design, and full-stack development — focused on creating clean, user-friendly, and visually balanced digital experiences.
+            </p>
+            <p style="color:var(--muted);line-height:1.75">
+              My work centres on designing web and app interfaces using Figma, where I explore user flows, wireframes, layouts, and interactive prototypes. I enjoy thinking about how users interact with a product and translating those ideas into simple, usable, and visually appealing designs.
+            </p>
+            <p style="color:var(--muted);line-height:1.75">
+              Alongside UI/UX, I design posters and social media creatives. My visual design background strengthens my ability to create balanced layouts, strong typography, and engaging compositions across both digital products and marketing materials.
+            </p>
+            <p style="color:var(--muted);line-height:1.75">
+              I also have foundational knowledge of HTML, CSS, and JavaScript, which helps me produce developer-friendly designs that are realistic and feasible to implement.
+            </p>
+            <p style="color:var(--muted);line-height:1.75">
+              Currently seeking <span style="color:var(--text);font-weight:600">Junior UI/UX Designer</span>, <span style="color:var(--text);font-weight:600">UI Designer</span>, or <span style="color:var(--text);font-weight:600">Junior Product Designer</span> roles where I can grow, collaborate, and contribute with dedication and a strong willingness to learn.
+            </p>
+          </div>
+
+          <!-- Timeline -->
+          <div class="glass rounded-[26px] p-7 grid gap-5 reveal">
+            <div class="flex gap-4 items-start">
+              <span class="w-3.5 h-3.5 rounded-full flex-shrink-0 mt-1.5" style="background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 0 0 6px rgba(110,168,254,0.15)"></span>
+              <div>
+                <h3 class="font-bold mb-1" style="color:var(--text)">UI/UX & Product Design</h3>
+                <p style="color:var(--muted);line-height:1.75">Designing web and app interfaces in Figma — user flows, wireframes, layouts, and interactive prototypes for landing pages and concept products.</p>
+              </div>
+            </div>
+            <div class="flex gap-4 items-start">
+              <span class="w-3.5 h-3.5 rounded-full flex-shrink-0 mt-1.5" style="background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 0 0 6px rgba(110,168,254,0.15)"></span>
+              <div>
+                <h3 class="font-bold mb-1" style="color:var(--text)">Graphic & Visual Design</h3>
+                <p style="color:var(--muted);line-height:1.75">Creating posters and social media creatives — balancing typography, layout, and composition across digital products and marketing materials.</p>
+              </div>
+            </div>
+            <div class="flex gap-4 items-start">
+              <span class="w-3.5 h-3.5 rounded-full flex-shrink-0 mt-1.5" style="background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 0 0 6px rgba(110,168,254,0.15)"></span>
+              <div>
+                <h3 class="font-bold mb-1" style="color:var(--text)">Development Foundations</h3>
+                <p style="color:var(--muted);line-height:1.75">Working knowledge of HTML, CSS, and JavaScript — enabling developer-friendly, implementation-ready design handoffs.</p>
+              </div>
+            </div>
+            <div class="flex gap-4 items-start">
+              <span class="w-3.5 h-3.5 rounded-full flex-shrink-0 mt-1.5" style="background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 0 0 6px rgba(110,168,254,0.15)"></span>
+              <div>
+                <h3 class="font-bold mb-1" style="color:var(--text)">Continuously Learning</h3>
+                <p style="color:var(--muted);line-height:1.75">Refining the design process, expanding the portfolio, and building practical product thinking through real-world projects.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SKILLS ── -->
+    <section class="py-[110px] max-md:py-[78px] relative" id="skills">
+      <div class="w-[min(1180px,calc(100%-32px))] mx-auto">
+        <div class="mb-8 reveal">
+          <p class="uppercase tracking-[0.2em] text-xs font-extrabold mb-3" style="color:var(--accent)">Skills</p>
+          <h2 class="text-[clamp(2.1rem,4vw,3.5rem)] leading-[1.05] font-black max-w-[12ch]" style="color:var(--text)">Tools and capabilities I use to build products.</h2>
+        </div>
+        <div class="grid skills-grid gap-6">
+
+          <!-- UI/UX Design -->
+          <div class="glass rounded-[26px] p-7 reveal skill-card" data-skill="uiux">
+            <div class="skill-card-header">
+              <span class="skill-tag-dot skill-tag-dot--red"></span>
+              <h3 class="font-bold text-lg">UI/UX Design</h3>
+            </div>
+            <div class="skill-card-line"></div>
+            <div class="skill-pill-grid">
+              <span class="skill-pill">User Research</span>
+              <span class="skill-pill">Wireframing</span>
+              <span class="skill-pill">Prototyping</span>
+              <span class="skill-pill">Design Systems</span>
+            </div>
+          </div>
+
+          <!-- Development -->
+          <div class="glass rounded-[26px] p-7 reveal skill-card" data-skill="dev">
+            <div class="skill-card-header">
+              <span class="skill-tag-dot skill-tag-dot--cyan"></span>
+              <h3 class="font-bold text-lg">Development</h3>
+            </div>
+            <div class="skill-card-line"></div>
+            <div class="skill-pill-grid">
+              <span class="skill-pill">HTML / CSS</span>
+              <span class="skill-pill">JavaScript</span>
+              <span class="skill-pill">Java / JSP</span>
+              <span class="skill-pill">MySQL / JDBC</span>
+            </div>
+          </div>
+
+          <!-- Design Tools -->
+          <div class="glass rounded-[26px] p-7 reveal skill-card" data-skill="tools">
+            <div class="skill-card-header">
+              <span class="skill-tag-dot skill-tag-dot--yellow"></span>
+              <h3 class="font-bold text-lg">Design Tools</h3>
+            </div>
+            <div class="skill-card-line"></div>
+            <div class="skill-pill-grid">
+              <span class="skill-pill">Figma</span>
+              <span class="skill-pill">Adobe XD</span>
+              <span class="skill-pill">Photoshop</span>
+              <span class="skill-pill">Balsamiq</span>
+              <span class="skill-pill">Miro</span>
+              <span class="skill-pill">Uizard</span>
+            </div>
+          </div>
+
+          <!-- Workflow -->
+          <div class="glass rounded-[26px] p-7 reveal skill-card" data-skill="workflow">
+            <div class="skill-card-header">
+              <span class="skill-tag-dot skill-tag-dot--green"></span>
+              <h3 class="font-bold text-lg">Workflow</h3>
+            </div>
+            <div class="skill-card-line"></div>
+            <div class="skill-pill-grid">
+              <span class="skill-pill">Git</span>
+              <span class="skill-pill">GitHub</span>
+              <span class="skill-pill">VS Code</span>
+              <span class="skill-pill">Responsive Design</span>
+              <span class="skill-pill">Usability Testing</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SKILLS → CASE STUDIES MARQUEE ── -->
+    <div class="relative z-[1] py-8 overflow-hidden">
+      <!-- Row 1 forward -->
+      <div class="marquee-outer mb-3">
+        <div class="marquee-track animate-marquee">
+          <span class="marquee-item"><span class="marquee-dot"></span>Photoshop</span>
+          <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>Balsamiq</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Miro</span>
+          <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>Uizard</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>VS Code</span>
+          <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>Usability Testing</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>JDBC &amp; Servlets</span>
+          <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>Flow Mapping</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Graphics Design</span>
+          <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>Problem Solving</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Clean Code</span>
+          <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>Creative UI</span>
+          <!-- duplicate -->
+          <span class="marquee-item"><span class="marquee-dot"></span>Photoshop</span>
+          <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>Balsamiq</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Miro</span>
+          <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>Uizard</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>VS Code</span>
+          <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>Usability Testing</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>JDBC &amp; Servlets</span>
+          <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>Flow Mapping</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Graphics Design</span>
+          <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>Problem Solving</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Clean Code</span>
+          <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>Creative UI</span>
+        </div>
+      </div>
+      <!-- Row 2 reverse -->
+      <div class="marquee-outer">
+        <div class="marquee-track animate-marquee-rev">
+          <span class="marquee-item"><span class="marquee-dot"></span>User Flows</span>
+          <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>High-Fidelity Screens</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Interaction Design</span>
+          <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>Typography</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Color Theory</span>
+          <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>Component Library</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>REST APIs</span>
+          <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>Database Design</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Role-Based Auth</span>
+          <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>Accessibility</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Performance</span>
+          <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>Mobile First</span>
+          <!-- duplicate -->
+          <span class="marquee-item"><span class="marquee-dot"></span>User Flows</span>
+          <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>High-Fidelity Screens</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Interaction Design</span>
+          <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>Typography</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Color Theory</span>
+          <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>Component Library</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>REST APIs</span>
+          <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>Database Design</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Role-Based Auth</span>
+          <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>Accessibility</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Performance</span>
+          <span class="marquee-item marquee-accent"><span class="marquee-dot"></span>Mobile First</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CASE STUDIES ── -->
+    <section class="py-[110px] max-md:py-[78px] relative" id="case-studies">
+      <div class="w-[min(1180px,calc(100%-32px))] mx-auto">
+        <div class="mb-8 reveal">
+          <p class="uppercase tracking-[0.2em] text-xs font-extrabold mb-3" style="color:var(--accent)">Case Studies</p>
+          <h2 class="text-[clamp(2.1rem,4vw,3.5rem)] leading-[1.05] font-black max-w-[12ch]" style="color:var(--text)">Interactive deep dives into selected work.</h2>
+        </div>
+        <div class="grid grid-cols-[0.95fr_1.05fr] max-lg:grid-cols-1 gap-6 items-start">
+
+          <!-- List -->
+          <div class="grid gap-3.5 reveal" id="caseStudyList"></div>
+
+          <!-- Summary panel -->
+          <div class="case-study-summary glass rounded-[26px] p-7 grid gap-[18px] relative overflow-hidden reveal">
+                        <div class="grid gap-2.5 relative z-[1]">
+              <p id="csTag" class="inline-block w-fit px-3 py-2 rounded-full text-sm font-bold" style="background:rgba(110,168,254,0.16);color:var(--text)">UI/UX Case Study</p>
+              <h3 id="csTitle" class="text-[clamp(1.7rem,3vw,2.5rem)] leading-[1.05] font-black tracking-[-0.05em]" style="color:var(--text)">ORYNO – Home Workout App</h3>
+              <p id="csSubtitle" class="max-w-[60ch]" style="color:var(--muted);line-height:1.75">A workout app concept focused on easy scheduling, motivation, and progress tracking for everyday fitness users.</p>
+            </div>
+            <div id="csStats" class="grid grid-cols-3 max-md:grid-cols-1 gap-3 relative z-[1]"></div>
+            <div id="caseTabs" class="flex flex-wrap gap-2.5 relative z-[1]">
+              <button class="case-tab active px-3.5 py-2.5 rounded-full border font-bold cursor-pointer transition-all" data-tab="overview" style="border-color:var(--border)">Overview</button>
+              <button class="case-tab px-3.5 py-2.5 rounded-full border font-bold cursor-pointer transition-all" data-tab="problem"  style="background:rgba(255,255,255,0.04);border-color:var(--border);color:var(--text)">Problem</button>
+              <button class="case-tab px-3.5 py-2.5 rounded-full border font-bold cursor-pointer transition-all" data-tab="process"  style="background:rgba(255,255,255,0.04);border-color:var(--border);color:var(--text)">Process</button>
+              <button class="case-tab px-3.5 py-2.5 rounded-full border font-bold cursor-pointer transition-all" data-tab="solution" style="background:rgba(255,255,255,0.04);border-color:var(--border);color:var(--text)">Solution</button>
+              <button class="case-tab px-3.5 py-2.5 rounded-full border font-bold cursor-pointer transition-all" data-tab="impact"   style="background:rgba(255,255,255,0.04);border-color:var(--border);color:var(--text)">Impact</button>
+            </div>
+            <div class="grid grid-cols-2 max-md:grid-cols-1 gap-3.5 relative z-[1]">
+              <div class="p-4 rounded-[18px] border min-h-[220px]" style="background:rgba(255,255,255,0.05);border-color:var(--border)">
+                <h4 id="csPanelTitle" class="font-bold mb-2.5" style="color:var(--text)">Overview</h4>
+                <ul id="csPanelLeft" class="bullet-list grid gap-2.5 list-none"></ul>
+              </div>
+              <div class="p-4 rounded-[18px] border min-h-[220px]" style="background:rgba(255,255,255,0.05);border-color:var(--border)">
+                <h4 id="csPanelSideTitle" class="font-bold mb-2.5" style="color:var(--text)">Key Deliverables</h4>
+                <ul id="csPanelRight" class="bullet-list grid gap-2.5 list-none"></ul>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2.5 relative z-[1]">
+              <button id="csNextBtn"      class="btn btn-primary magnetic inline-flex items-center justify-center px-6 py-3.5 rounded-full font-bold transition-transform">Next Case Study</button>
+              <button id="csOpenModalBtn" class="btn btn-secondary magnetic inline-flex items-center justify-center px-6 py-3.5 rounded-full font-bold transition-transform">Open Full Case View</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PROJECTS ── -->
+    <section class="py-[110px] max-md:py-[78px] relative" id="projects">
+      <div class="w-[min(1180px,calc(100%-32px))] mx-auto">
+        <div class="mb-8 reveal">
+          <p class="uppercase tracking-[0.2em] text-xs font-extrabold mb-3" style="color:var(--accent)">Projects</p>
+          <h2 class="text-[clamp(2.1rem,4vw,3.5rem)] leading-[1.05] font-black max-w-[12ch]" style="color:var(--text)">Featured work and case studies.</h2>
+        </div>
+
+        <!-- Filters -->
+        <div class="flex flex-wrap gap-2.5 mb-6 reveal">
+          <button class="filter-btn active px-4 py-3 rounded-full border font-bold cursor-pointer transition-all" data-filter="all"       style="border-color:var(--border)">All</button>
+          <button class="filter-btn px-4 py-3 rounded-full border font-bold cursor-pointer transition-all" data-filter="uiux"      style="background:var(--surface);border-color:var(--border);color:var(--text)">UI/UX</button>
+          <button class="filter-btn px-4 py-3 rounded-full border font-bold cursor-pointer transition-all" data-filter="web"       style="background:var(--surface);border-color:var(--border);color:var(--text)">Web</button>
+          <button class="filter-btn px-4 py-3 rounded-full border font-bold cursor-pointer transition-all" data-filter="fullstack" style="background:var(--surface);border-color:var(--border);color:var(--text)">Full Stack</button>
+        </div>
+
+        <!-- Grid -->
+        <div class="grid grid-cols-3 lg:grid-cols-3 md:grid-cols-2 max-md:grid-cols-1 gap-6">
+
+          <article class="project-card glass rounded-[26px] overflow-hidden flex flex-col transition-transform duration-300 hover:-translate-y-1.5 reveal" data-category="uiux">
+                        <div class="project-preview preview-one min-h-[240px] relative bg-cover bg-center"></div>
+            <div class="p-6 grid gap-3.5 flex-1">
+              <span class="inline-block w-fit px-3 py-2 rounded-full text-sm font-bold" style="background:rgba(110,168,254,0.16);color:var(--text)">UI/UX Case Study</span>
+              <h3 class="font-bold text-lg" style="color:var(--text)">ORYNO – Home Workout App</h3>
+              <p style="color:var(--muted);line-height:1.75">Workout planning app focused on motivation, progress tracking, and easy scheduling.</p>
+              <div class="flex flex-wrap gap-2.5 mt-auto">
+                <button class="btn btn-primary btn-small open-modal magnetic inline-flex items-center justify-center px-4 py-2.5 rounded-full text-sm font-bold transition-transform" data-project="oryno">View Case Study</button>
+                <a href="#" class="btn btn-secondary btn-small magnetic inline-flex items-center justify-center px-4 py-2.5 rounded-full text-sm font-bold transition-transform">Live Preview</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card glass rounded-[26px] overflow-hidden flex flex-col transition-transform duration-300 hover:-translate-y-1.5 reveal" data-category="web">
+                        <div class="project-preview preview-two min-h-[240px] relative bg-cover bg-center"></div>
+            <div class="p-6 grid gap-3.5 flex-1">
+              <span class="inline-block w-fit px-3 py-2 rounded-full text-sm font-bold" style="background:rgba(110,168,254,0.16);color:var(--text)">Website Design</span>
+              <h3 class="font-bold text-lg" style="color:var(--text)">Maserati GT2 Landing Page</h3>
+              <p style="color:var(--muted);line-height:1.75">Luxury sports car landing page with bold visuals, premium typography, and sleek motion.</p>
+              <div class="flex flex-wrap gap-2.5 mt-auto">
+                <button class="btn btn-primary btn-small open-modal magnetic inline-flex items-center justify-center px-4 py-2.5 rounded-full text-sm font-bold transition-transform" data-project="maserati">View Design</button>
+                <a href="#" class="btn btn-secondary btn-small magnetic inline-flex items-center justify-center px-4 py-2.5 rounded-full text-sm font-bold transition-transform">Live Preview</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card glass rounded-[26px] overflow-hidden flex flex-col transition-transform duration-300 hover:-translate-y-1.5 reveal" data-category="fullstack">
+                        <div class="project-preview preview-three min-h-[240px] relative bg-cover bg-center"></div>
+            <div class="p-6 grid gap-3.5 flex-1">
+              <span class="inline-block w-fit px-3 py-2 rounded-full text-sm font-bold" style="background:rgba(110,168,254,0.16);color:var(--text)">Full Stack Project</span>
+              <h3 class="font-bold text-lg" style="color:var(--text)">College Website Management System</h3>
+              <p style="color:var(--muted);line-height:1.75">Responsive platform for students and staff with CRUD, authentication, and admin tools.</p>
+              <div class="flex flex-wrap gap-2.5 mt-auto">
+                <button class="btn btn-primary btn-small open-modal magnetic inline-flex items-center justify-center px-4 py-2.5 rounded-full text-sm font-bold transition-transform" data-project="college">View Details</button>
+                <a href="#" class="btn btn-secondary btn-small magnetic inline-flex items-center justify-center px-4 py-2.5 rounded-full text-sm font-bold transition-transform">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card glass rounded-[26px] overflow-hidden flex flex-col transition-transform duration-300 hover:-translate-y-1.5 reveal" data-category="web">
+                        <div class="project-preview preview-four min-h-[240px] relative bg-cover bg-center"></div>
+            <div class="p-6 grid gap-3.5 flex-1">
+              <span class="inline-block w-fit px-3 py-2 rounded-full text-sm font-bold" style="background:rgba(34,211,238,0.16);color:var(--text)">Web Application</span>
+              <h3 class="font-bold text-lg" style="color:var(--text)">To Do List</h3>
+              <p style="color:var(--muted);line-height:1.75">A clean task-management app for adding, organizing, and completing daily work with ease.</p>
+              <div class="flex flex-wrap gap-2.5 mt-auto">
+                <button class="btn btn-primary btn-small open-modal magnetic inline-flex items-center justify-center px-4 py-2.5 rounded-full text-sm font-bold transition-transform" data-project="todoList">View Details</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── EXPERIENCE ── -->
+    <section class="py-[110px] max-md:py-[78px] relative" id="experience">
+      <div class="w-[min(1180px,calc(100%-32px))] mx-auto">
+        <div class="mb-8 reveal">
+          <p class="uppercase tracking-[0.2em] text-xs font-extrabold mb-3" style="color:var(--accent)">Experience</p>
+          <h2 class="text-[clamp(2.1rem,4vw,3.5rem)] leading-[1.05] font-black max-w-[12ch]" style="color:var(--text)">Learning by doing.</h2>
+        </div>
+        <div class="grid gap-[18px]">
+
+          <!-- Codmetric UI/UX Internship -->
+          <div class="experience-card glass rounded-[26px] p-6 flex gap-[18px] items-start reveal" data-certificate="assets/experience/codmetric-uiux-internship-preview-1.png" data-title="Codmetric UI/UX Design Internship Certificate" role="button" tabindex="0" aria-label="View Codmetric UI/UX internship certificate">
+                        <div class="min-w-[74px] font-black" style="color:var(--accent)">2026</div>
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center gap-2.5 mb-1">
+                <h3 class="font-bold text-lg" style="color:var(--text)">UI/UX Design Intern</h3>
+                <span class="px-3 py-1.5 rounded-full text-xs font-bold" style="background:rgba(110,168,254,0.16);color:var(--accent)">Codmetric</span>
+              </div>
+              <p class="text-sm mb-2" style="color:var(--muted)">6 Weeks &nbsp;·&nbsp; Completed 15/07/2026 &nbsp;·&nbsp; Certificate ID: GV7ID4MT</p>
+              <p style="color:var(--muted);line-height:1.75">Displayed exceptional dedication and skills in completing tasks and projects, demonstrating strong problem-solving abilities and professionalism. Worked on wireframing, high-fidelity screens, prototyping, and design collaboration.</p>
+              <img class="experience-proof" src="assets/experience/codmetric-uiux-internship-preview-1.png" alt="Codmetric UI/UX Design Internship certificate" loading="lazy" />
+              <div class="flex flex-wrap gap-2 mt-3">
+                <span class="px-3 py-1.5 rounded-full border text-xs font-semibold" style="background:rgba(255,255,255,0.05);border-color:var(--border);color:var(--text)">Figma</span>
+                <span class="px-3 py-1.5 rounded-full border text-xs font-semibold" style="background:rgba(255,255,255,0.05);border-color:var(--border);color:var(--text)">UI Design</span>
+                <span class="px-3 py-1.5 rounded-full border text-xs font-semibold" style="background:rgba(255,255,255,0.05);border-color:var(--border);color:var(--text)">Prototyping</span>
+                <span class="px-3 py-1.5 rounded-full border text-xs font-semibold" style="background:rgba(255,255,255,0.05);border-color:var(--border);color:var(--text)">Wireframing</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- DVein Innovations Web Development Internship -->
+          <div class="experience-card glass rounded-[26px] p-6 flex gap-[18px] items-start reveal" data-certificate="assets/experience/dvein-web-development-internship-preview-1.png" data-title="DVein Web Development Internship Certificate" role="button" tabindex="0" aria-label="View DVein Web Development internship certificate">
+                        <div class="min-w-[74px] font-black" style="color:var(--accent)">2026</div>
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center gap-2.5 mb-1">
+                <h3 class="font-bold text-lg" style="color:var(--text)">Web Development Intern</h3>
+                <span class="px-3 py-1.5 rounded-full text-xs font-bold" style="background:rgba(110,168,254,0.16);color:var(--accent)">DVein Innovations Pvt Ltd</span>
+              </div>
+              <p class="text-sm mb-2" style="color:var(--muted)">16/06/2026 – 16/07/2026 &nbsp;·&nbsp; Vellore Institute of Technology</p>
+              <p style="color:var(--muted);line-height:1.75">Worked on software projects and successfully presented project outcomes during the internship period.</p>
+              <img class="experience-proof" src="assets/experience/dvein-web-development-internship-preview-1.png" alt="DVein Web Development Internship certificate" loading="lazy" />
+              <div class="flex flex-wrap gap-2 mt-3">
+                <span class="px-3 py-1.5 rounded-full border text-xs font-semibold" style="background:rgba(255,255,255,0.05);border-color:var(--border);color:var(--text)">HTML</span>
+                <span class="px-3 py-1.5 rounded-full border text-xs font-semibold" style="background:rgba(255,255,255,0.05);border-color:var(--border);color:var(--text)">CSS</span>
+                <span class="px-3 py-1.5 rounded-full border text-xs font-semibold" style="background:rgba(255,255,255,0.05);border-color:var(--border);color:var(--text)">JavaScript</span>
+                <span class="px-3 py-1.5 rounded-full border text-xs font-semibold" style="background:rgba(255,255,255,0.05);border-color:var(--border);color:var(--text)">Web Development</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Intern2Grow UI/UX Designer Virtual Internship -->
+          <div class="experience-card glass rounded-[26px] p-6 flex gap-[18px] items-start reveal" data-certificate="assets/experience/intern2grow-uiux-internship.png" data-title="Intern2Grow UI/UX Designer Internship Certificate" role="button" tabindex="0" aria-label="View Intern2Grow UI/UX internship certificate">
+                        <div class="min-w-[74px] font-black" style="color:var(--accent)">2026</div>
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center gap-2.5 mb-1">
+                <h3 class="font-bold text-lg" style="color:var(--text)">UI/UX Designer (Virtual Internship)</h3>
+                <span class="px-3 py-1.5 rounded-full text-xs font-bold" style="background:rgba(110,168,254,0.16);color:var(--accent)">Intern2Grow</span>
+              </div>
+              <p class="text-sm mb-2" style="color:var(--muted)">26/04/2026 &nbsp;·&nbsp; Virtual Program &nbsp;·&nbsp; Founder: ahmed0saber</p>
+              <p style="color:var(--muted);line-height:1.75">Completed a virtual internship program as a UI/UX Designer, gaining hands-on experience in user interface design and user experience workflows.</p>
+              <img class="experience-proof" src="assets/experience/intern2grow-uiux-internship.png" alt="Intern2Grow UI/UX Designer Internship certificate" loading="lazy" />
+              <div class="flex flex-wrap gap-2 mt-3">
+                <span class="px-3 py-1.5 rounded-full border text-xs font-semibold" style="background:rgba(255,255,255,0.05);border-color:var(--border);color:var(--text)">UI/UX Design</span>
+                <span class="px-3 py-1.5 rounded-full border text-xs font-semibold" style="background:rgba(255,255,255,0.05);border-color:var(--border);color:var(--text)">Figma</span>
+                <span class="px-3 py-1.5 rounded-full border text-xs font-semibold" style="background:rgba(255,255,255,0.05);border-color:var(--border);color:var(--text)">Virtual</span>
+                <span class="px-3 py-1.5 rounded-full border text-xs font-semibold" style="background:rgba(255,255,255,0.05);border-color:var(--border);color:var(--text)">Prototyping</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Siemens x Forage Project Manager Job Simulation -->
+          <div class="experience-card glass rounded-[26px] p-6 flex gap-[18px] items-start reveal" data-certificate="assets/experience/project-manager-simulation.jpeg" data-title="Siemens Project Manager Job Simulation Certificate" role="button" tabindex="0" aria-label="View Siemens Project Manager Job Simulation certificate">
+                        <div class="min-w-[74px] font-black" style="color:var(--accent)">2025</div>
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center gap-2.5 mb-1">
+                <h3 class="font-bold text-lg" style="color:var(--text)">Project Manager Job Simulation</h3>
+                <span class="px-3 py-1.5 rounded-full text-xs font-bold" style="background:rgba(110,168,254,0.16);color:var(--accent)">Siemens × Forage</span>
+              </div>
+              <p class="text-sm mb-2" style="color:var(--muted)">October 2025 &nbsp;·&nbsp; Certificate of Completion &nbsp;·&nbsp; Issued by Forage</p>
+              <p style="color:var(--muted);line-height:1.75">Completed practical tasks in developing key performance indicators (KPIs) and managing project dashboards as part of the Siemens Project Manager Job Simulation program.</p>
+              <img class="experience-proof" src="assets/experience/project-manager-simulation.jpeg" alt="Siemens Project Manager Job Simulation certificate" loading="lazy" />
+              <div class="flex flex-wrap gap-2 mt-3">
+                <span class="px-3 py-1.5 rounded-full border text-xs font-semibold" style="background:rgba(255,255,255,0.05);border-color:var(--border);color:var(--text)">Project Management</span>
+                <span class="px-3 py-1.5 rounded-full border text-xs font-semibold" style="background:rgba(255,255,255,0.05);border-color:var(--border);color:var(--text)">KPI Development</span>
+                <span class="px-3 py-1.5 rounded-full border text-xs font-semibold" style="background:rgba(255,255,255,0.05);border-color:var(--border);color:var(--text)">Dashboards</span>
+                <span class="px-3 py-1.5 rounded-full border text-xs font-semibold" style="background:rgba(255,255,255,0.05);border-color:var(--border);color:var(--text)">Siemens</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Future Interns Full Stack Internship -->
+          <div class="experience-card glass rounded-[26px] p-6 flex gap-[18px] items-start reveal" data-certificate="assets/experience/future-interns-full-stack-internship-preview-1.png" data-title="Future Interns Full Stack Web Development Internship Certificate" role="button" tabindex="0" aria-label="View Future Interns Full Stack internship certificate">
+                        <div class="min-w-[74px] font-black" style="color:var(--accent)">2025</div>
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center gap-2.5 mb-1">
+                <h3 class="font-bold text-lg" style="color:var(--text)">Full Stack Web Development Intern</h3>
+                <span class="px-3 py-1.5 rounded-full text-xs font-bold" style="background:rgba(110,168,254,0.16);color:var(--accent)">Future Interns</span>
+              </div>
+              <p class="text-sm mb-2" style="color:var(--muted)">1 Month &nbsp;·&nbsp; June 2025 &nbsp;·&nbsp; CIN: FIT/JUN25/FS2536</p>
+              <p style="color:var(--muted);line-height:1.75">Completed a 1-month Full Stack Web Development internship with outstanding performance, demonstrating skills across frontend and backend development.</p>
+              <img class="experience-proof" src="assets/experience/future-interns-full-stack-internship-preview-1.png" alt="Future Interns Full Stack Web Development Internship certificate" loading="lazy" />
+              <div class="flex flex-wrap gap-2 mt-3">
+                <span class="px-3 py-1.5 rounded-full border text-xs font-semibold" style="background:rgba(255,255,255,0.05);border-color:var(--border);color:var(--text)">Full Stack</span>
+                <span class="px-3 py-1.5 rounded-full border text-xs font-semibold" style="background:rgba(255,255,255,0.05);border-color:var(--border);color:var(--text)">HTML / CSS</span>
+                <span class="px-3 py-1.5 rounded-full border text-xs font-semibold" style="background:rgba(255,255,255,0.05);border-color:var(--border);color:var(--text)">JavaScript</span>
+                <span class="px-3 py-1.5 rounded-full border text-xs font-semibold" style="background:rgba(255,255,255,0.05);border-color:var(--border);color:var(--text)">Backend Dev</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CERTIFICATIONS ── -->
+    <section class="py-[110px] max-md:py-[78px] relative">
+      <div class="w-[min(1180px,calc(100%-32px))] mx-auto">
+        <div class="mb-8 reveal">
+          <p class="uppercase tracking-[0.2em] text-xs font-extrabold mb-3" style="color:var(--accent)">Certifications</p>
+          <h2 class="text-[clamp(2.1rem,4vw,3.5rem)] leading-[1.05] font-black max-w-[12ch]" style="color:var(--text)">Certificates and learning highlights.</h2>
+        </div>
+        <div class="grid grid-cols-3 md:grid-cols-3 max-md:grid-cols-1 gap-5">
+
+          <!-- NoviTech UI/UX MasterClass -->
+          <div class="certificate-card glass rounded-[26px] p-6 flex flex-col gap-3 reveal" data-certificate="assets/certificates/uiux-masterclass-preview-1.png" data-title="30 Days MasterClass in UI/UX Design" role="button" tabindex="0" aria-label="View UI/UX Design certificate">
+                        <img class="certificate-thumb" src="assets/certificates/uiux-masterclass-preview-1.png" alt="30 Days MasterClass in UI/UX Design certificate" loading="lazy" />
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1.5 rounded-full text-xs font-bold" style="background:rgba(110,168,254,0.16);color:var(--accent)">UI/UX Design</span>
+              <span class="text-xs font-semibold" style="color:var(--muted)">2025</span>
+            </div>
+            <h3 class="font-bold text-base leading-snug" style="color:var(--text)">30 Days MasterClass in UI/UX Design</h3>
+            <p class="text-sm" style="color:var(--muted)">NoviTech R&D Private Limited</p>
+            <p class="text-xs" style="color:var(--muted)">25 Jul – 29 Aug 2025 &nbsp;·&nbsp; ID: NT_B6UIUX94</p>
+          </div>
+
+          <!-- Udemy Web Design Course -->
+          <div class="certificate-card glass rounded-[26px] p-6 flex flex-col gap-3 reveal" data-certificate="assets/certificates/udemy-web-design.jpeg" data-title="Web Design Course for Beginners to Intermediate" role="button" tabindex="0" aria-label="View Web Design certificate">
+                        <img class="certificate-thumb" src="assets/certificates/udemy-web-design.jpeg" alt="Web Design Course certificate" loading="lazy" />
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1.5 rounded-full text-xs font-bold" style="background:rgba(110,168,254,0.16);color:var(--accent)">Web Design</span>
+              <span class="text-xs font-semibold" style="color:var(--muted)">2025</span>
+            </div>
+            <h3 class="font-bold text-base leading-snug" style="color:var(--text)">Web Design Course for Beginners to Intermediate</h3>
+            <p class="text-sm" style="color:var(--muted)">Udemy &nbsp;·&nbsp; Stephen Koel Soren</p>
+            <p class="text-xs" style="color:var(--muted)">Oct 3, 2025 &nbsp;·&nbsp; 6 total hours &nbsp;·&nbsp; UC-7e2ac095</p>
+          </div>
+
+          <!-- NoviTech Full Stack with AI Bootcamp -->
+          <div class="certificate-card glass rounded-[26px] p-6 flex flex-col gap-3 reveal" data-certificate="assets/certificates/full-stack-ai-bootcamp.png" data-title="Leveraging Full Stack with AI" role="button" tabindex="0" aria-label="View Full Stack with AI certificate">
+                        <img class="certificate-thumb" src="assets/certificates/full-stack-ai-bootcamp.png" alt="Full Stack with AI Bootcamp certificate" loading="lazy" />
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1.5 rounded-full text-xs font-bold" style="background:rgba(110,168,254,0.16);color:var(--accent)">Full Stack</span>
+              <span class="text-xs font-semibold" style="color:var(--muted)">2025</span>
+            </div>
+            <h3 class="font-bold text-base leading-snug" style="color:var(--text)">2 Hour BooTcamp – Leveraging Full Stack with AI</h3>
+            <p class="text-sm" style="color:var(--muted)">NoviTech R&D Private Limited</p>
+            <p class="text-xs" style="color:var(--muted)">Sep 28, 2025 &nbsp;·&nbsp; ID: NT_BFSDBT192</p>
+          </div>
+
+          <!-- Simplilearn Python for Beginners -->
+          <div class="certificate-card glass rounded-[26px] p-6 flex flex-col gap-3 reveal" data-certificate="assets/certificates/python-beginners.png" data-title="Python for Beginners" role="button" tabindex="0" aria-label="View Python for Beginners certificate">
+                        <img class="certificate-thumb" src="assets/certificates/python-beginners.png" alt="Python for Beginners certificate" loading="lazy" />
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1.5 rounded-full text-xs font-bold" style="background:rgba(110,168,254,0.16);color:var(--accent)">Python</span>
+              <span class="text-xs font-semibold" style="color:var(--muted)">2023</span>
+            </div>
+            <h3 class="font-bold text-base leading-snug" style="color:var(--text)">Python for Beginners</h3>
+            <p class="text-sm" style="color:var(--muted)">Simplilearn SkillUP</p>
+            <p class="text-xs" style="color:var(--muted)">08 Oct 2023 &nbsp;·&nbsp; Certificate Code: 4564923</p>
+          </div>
+
+          <!-- LetsUpgrade Figma Bootcamp -->
+          <div class="certificate-card glass rounded-[26px] p-6 flex flex-col gap-3 reveal" data-certificate="assets/certificates/figma-bootcamp.png" data-title="Figma Bootcamp" role="button" tabindex="0" aria-label="View Figma Bootcamp certificate">
+                        <img class="certificate-thumb" src="assets/certificates/figma-bootcamp.png" alt="Figma Bootcamp certificate" loading="lazy" />
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1.5 rounded-full text-xs font-bold" style="background:rgba(110,168,254,0.16);color:var(--accent)">Figma</span>
+              <span class="text-xs font-semibold" style="color:var(--muted)">2025</span>
+            </div>
+            <h3 class="font-bold text-base leading-snug" style="color:var(--text)">Figma Bootcamp</h3>
+            <p class="text-sm" style="color:var(--muted)">LetsUpgrade &nbsp;·&nbsp; NSDC &amp; GDG MAD</p>
+            <p class="text-xs" style="color:var(--muted)">29 Sep – 1 Oct 2025 &nbsp;·&nbsp; Cert No: LUEFGSEPT12565</p>
+          </div>
+
+          <!-- Udemy Complete Full-Stack Bootcamp -->
+          <div class="certificate-card glass rounded-[26px] p-6 flex flex-col gap-3 reveal" data-certificate="assets/certificates/udemy-full-stack.png" data-title="The Complete Full-Stack Web Development Bootcamp" role="button" tabindex="0" aria-label="View Full-Stack Web Development Bootcamp certificate">
+                        <img class="certificate-thumb" src="assets/certificates/udemy-full-stack.png" alt="Full-Stack Web Development Bootcamp certificate" loading="lazy" />
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1.5 rounded-full text-xs font-bold" style="background:rgba(110,168,254,0.16);color:var(--accent)">Full Stack</span>
+              <span class="text-xs font-semibold" style="color:var(--muted)">2026</span>
+            </div>
+            <h3 class="font-bold text-base leading-snug" style="color:var(--text)">The Complete Full-Stack Web Development Bootcamp</h3>
+            <p class="text-sm" style="color:var(--muted)">Udemy &nbsp;·&nbsp; Dr. Angela Yu</p>
+            <p class="text-xs" style="color:var(--muted)">Mar 8, 2026 &nbsp;·&nbsp; 62 total hours &nbsp;·&nbsp; UC-47906351</p>
+          </div>
+
+          <!-- Udemy Complete Figma Course -->
+          <div class="certificate-card glass rounded-[26px] p-6 flex flex-col gap-3 reveal" data-certificate="assets/certificates/udemy-figma-course.jpg" data-title="Complete Figma Course: Web & Mobile Projects from Scratch" role="button" tabindex="0" aria-label="View Complete Figma Course certificate">
+                        <img class="certificate-thumb" src="assets/certificates/udemy-figma-course.jpg" alt="Complete Figma Course certificate" loading="lazy" />
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1.5 rounded-full text-xs font-bold" style="background:rgba(110,168,254,0.16);color:var(--accent)">Figma</span>
+              <span class="text-xs font-semibold" style="color:var(--muted)">2025</span>
+            </div>
+            <h3 class="font-bold text-base leading-snug" style="color:var(--text)">Complete Figma Course: Web &amp; Mobile Projects from Scratch</h3>
+            <p class="text-sm" style="color:var(--muted)">Udemy &nbsp;·&nbsp; Anton Voroniuk, Željko Milivojević</p>
+            <p class="text-xs" style="color:var(--muted)">Nov 3, 2025 &nbsp;·&nbsp; 13 total hours &nbsp;·&nbsp; UC-ef80bf34</p>
+          </div>
+
+          <!-- Future Interns Full Stack Internship -->
+          <div class="certificate-card glass rounded-[26px] p-6 flex flex-col gap-3 reveal" data-certificate="assets/certificates/full-stack-internship-preview-1.png" data-title="Full Stack Web Development Internship" role="button" tabindex="0" aria-label="View Full Stack Web Development Internship certificate">
+                        <img class="certificate-thumb" src="assets/certificates/full-stack-internship-preview-1.png" alt="Full Stack Web Development Internship certificate" loading="lazy" />
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1.5 rounded-full text-xs font-bold" style="background:rgba(110,168,254,0.16);color:var(--accent)">Internship</span>
+              <span class="text-xs font-semibold" style="color:var(--muted)">2025</span>
+            </div>
+            <h3 class="font-bold text-base leading-snug" style="color:var(--text)">Full Stack Web Development Internship</h3>
+            <p class="text-sm" style="color:var(--muted)">Future Interns</p>
+            <p class="text-xs" style="color:var(--muted)">June 2025 &nbsp;·&nbsp; 1 month &nbsp;·&nbsp; CIN: FIT/JUN25/FS2536</p>
+          </div>
+
+          <!-- NoviTech Text to Speech Bootcamp -->
+          <div class="certificate-card glass rounded-[26px] p-6 flex flex-col gap-3 reveal" data-certificate="assets/certificates/text-to-speech-bootcamp-preview-1.png" data-title="Text to Speech Converter Application Bootcamp" role="button" tabindex="0" aria-label="View Text to Speech Converter Bootcamp certificate">
+                        <img class="certificate-thumb" src="assets/certificates/text-to-speech-bootcamp-preview-1.png" alt="Text to Speech Converter Application Bootcamp certificate" loading="lazy" />
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1.5 rounded-full text-xs font-bold" style="background:rgba(110,168,254,0.16);color:var(--accent)">Bootcamp</span>
+              <span class="text-xs font-semibold" style="color:var(--muted)">2024</span>
+            </div>
+            <h3 class="font-bold text-base leading-snug" style="color:var(--text)">Text to Speech Converter Application</h3>
+            <p class="text-sm" style="color:var(--muted)">NoviTech R&amp;D Private Limited</p>
+            <p class="text-xs" style="color:var(--muted)">Sep 14, 2024 &nbsp;·&nbsp; 2-hour bootcamp &nbsp;·&nbsp; ID: NT_2BC723</p>
+          </div>
+
+          <!-- Siemens x Forage Project Manager Job Simulation -->
+          <div class="certificate-card glass rounded-[26px] p-6 flex flex-col gap-3 reveal" data-certificate="assets/certificates/project-manager-simulation.jpeg" data-title="Project Manager Job Simulation" role="button" tabindex="0" aria-label="View Project Manager Job Simulation certificate">
+                        <img class="certificate-thumb" src="assets/certificates/project-manager-simulation.jpeg" alt="Project Manager Job Simulation certificate" loading="lazy" />
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1.5 rounded-full text-xs font-bold" style="background:rgba(110,168,254,0.16);color:var(--accent)">Project Management</span>
+              <span class="text-xs font-semibold" style="color:var(--muted)">2025</span>
+            </div>
+            <h3 class="font-bold text-base leading-snug" style="color:var(--text)">Project Manager Job Simulation</h3>
+            <p class="text-sm" style="color:var(--muted)">Siemens × Forage</p>
+            <p class="text-xs" style="color:var(--muted)">Oct 4, 2025 &nbsp;·&nbsp; KPI development &amp; project dashboards</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── STATS ── -->
+    <section class="py-[110px] max-md:py-[78px] relative stats">
+      <div class="w-[min(1180px,calc(100%-32px))] mx-auto grid grid-cols-4 md:grid-cols-4 max-md:grid-cols-2 max-sm:grid-cols-1 gap-[18px]">
+        <div class="glass rounded-[26px] text-center p-8 reveal">
+          <h3 class="counter text-[2.8rem] font-black" style="color:var(--text)" data-target="12">0</h3>
+          <p style="color:var(--muted)">Projects Completed</p>
+        </div>
+        <div class="glass rounded-[26px] text-center p-8 reveal">
+          <h3 class="counter text-[2.8rem] font-black" style="color:var(--text)" data-target="24">0</h3>
+          <p style="color:var(--muted)">Skills Practiced</p>
+        </div>
+        <div class="glass rounded-[26px] text-center p-8 reveal">
+          <h3 class="counter text-[2.8rem] font-black" style="color:var(--text)" data-target="5">0</h3>
+          <p style="color:var(--muted)">Certificates Earned</p>
+        </div>
+        <div class="glass rounded-[26px] text-center p-8 reveal">
+          <h3 class="counter text-[2.8rem] font-black" style="color:var(--text)" data-target="300">0</h3>
+          <p style="color:var(--muted)">Hours of Design</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CONTACT ── -->
+    <section class="py-[110px] max-md:py-[78px] relative" id="contact">
+      <div class="w-[min(1180px,calc(100%-32px))] mx-auto">
+        <div class="reveal contact-panel">
+          <div class="mb-6 contact-hero">
+            <p class="contact-eyebrow">04. What's Next?</p>
+            <h2 class="contact-title">Initialize Connection</h2>
+            <p class="contact-sub">Whether you have a question, a project proposition, or just want to discuss design and architecture, my communication channels are open.</p>
+          </div>
+
+          <div class="contact-form-card">
+          <form id="contactForm" class="grid gap-4" novalidate>
+            <div class="contact-form-row">
+              <div style="flex:1">
+                <label class="contact-label" for="name">Name</label>
+                <input id="name" name="name" class="contact-input" type="text" placeholder="John Doe" />
+              </div>
+              <div style="flex:1">
+                <label class="contact-label" for="email">Email</label>
+                <input id="email" name="email" class="contact-input" type="email" placeholder="you@example.com" />
+              </div>
+            </div>
+
+            <div>
+              <label class="contact-label" for="message">Message Payload</label>
+              <textarea id="message" name="message" class="contact-textarea" placeholder="Type your transmission here ..."></textarea>
+            </div>
+
+            <div>
+              <button type="submit" class="transmit-btn" aria-label="Transmit Message">TRANSMIT_MESSAGE</button>
+            </div>
+            <p id="formMsg" class="min-h-6 font-semibold" style="color:var(--accent)"></p>
+          </form>
+        </div>
+
+        <div class="contact-info-grid reveal">
+          <a class="contact-card interactive" href="mailto:gowthammuthu0195@gmail.com" data-type="email" aria-label="Send email">
+            <div class="icon-box">✉️</div>
+            <div class="meta">
+              <span class="label">SECURE_EMAIL</span>
+              <span class="value">gowthammuthu0195@gmail.com</span>
+            </div>
+          </a>
+
+          <a class="contact-card interactive" href="https://www.behance.net/gowthammuthu2" target="_blank" rel="noopener" data-type="behance" aria-label="Open Behance">
+            <div class="icon-box">Bē</div>
+            <div class="meta">
+              <span class="label">BEHANCE</span>
+              <span class="value">behance.net/gowthammuthu2</span>
+            </div>
+          </a>
+
+          <a class="contact-card interactive" href="https://www.linkedin.com/in/gowtham-m-303ab2372" target="_blank" rel="noopener" data-type="linkedin" aria-label="Open LinkedIn">
+            <div class="icon-box">in</div>
+            <div class="meta">
+              <span class="label">PROFESSIONAL_NET</span>
+              <span class="value">/in/gowtham-m-303ab2372</span>
+            </div>
+          </a>
+
+          <a class="contact-card interactive" href="https://github.com/gowtham0195" target="_blank" rel="noopener" data-type="github" aria-label="Open GitHub">
+            <div class="icon-box">🐙</div>
+            <div class="meta">
+              <span class="label">SOURCE_REPOSITORIES</span>
+              <span class="value">github.com/gowtham0195</span>
+            </div>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Back to top -->
+  <button id="toTop" aria-label="Back to top">↑</button>
+
+  <!-- Footer -->
+  <footer class="pb-9 relative z-[1]" style="padding-top:24px">
+    <div class="w-[min(1180px,calc(100%-32px))] mx-auto flex justify-between gap-4 max-sm:flex-col border-t pt-4" style="border-color:var(--border)">
+      <p style="color:var(--muted)">© 2026 Gowtham. All rights reserved.</p>
+      <a href="#home" style="color:var(--muted)">Back to top</a>
+    </div>
+  </footer>
+
+  <!-- ── PROJECT MODAL ── -->
+  <div id="modalOverlay" class="fixed inset-0 hidden place-items-center p-5 z-[3000] backdrop-blur-xl" style="background:rgba(3,7,18,0.72)">
+    <div class="modal glass rounded-[26px] w-[min(1040px,100%)] overflow-hidden relative grid grid-cols-[1.05fr_0.95fr] max-lg:grid-cols-1" role="dialog" aria-modal="true" aria-labelledby="modalTitle"
+         style="background:var(--surface-2);border:1px solid var(--border);box-shadow:0 30px 90px rgba(0,0,0,0.45)">
+
+      <button id="modalClose" aria-label="Close modal"
+        class="btn absolute top-4 right-4 w-[42px] h-[42px] rounded-full grid place-items-center text-[1.7rem] leading-none z-[2] border cursor-pointer"
+        style="background:var(--surface);color:var(--text);border-color:var(--border)">×</button>
+
+      <div class="modal-media relative min-h-full max-lg:min-h-[280px]" style="background:linear-gradient(135deg,rgba(110,168,254,0.18),rgba(155,123,255,0.18))">
+        <img id="modalImage" src="" alt="Project preview" class="w-full h-full object-cover min-h-full opacity-[0.98]" />
+      </div>
+
+      <div class="p-8 max-md:p-6 grid content-start gap-[18px] relative">
+        <div class="grid gap-2.5 pr-14">
+          <p id="modalTag" class="inline-block w-fit px-3 py-2 rounded-full text-sm font-bold" style="background:rgba(110,168,254,0.16);color:var(--text)">Case Study</p>
+          <h3 id="modalTitle" class="text-[clamp(1.8rem,3vw,2.6rem)] leading-[1.05] font-black tracking-[-0.04em]" style="color:var(--text)">Project Title</h3>
+          <p id="modalDesc" style="color:var(--muted);line-height:1.75">Project details appear here.</p>
+        </div>
+        <div id="modalMeta" class="flex flex-wrap gap-2.5"></div>
+        <div class="grid grid-cols-2 max-md:grid-cols-1 gap-3.5 mt-1">
+          <div class="p-4 rounded-[18px] border" style="background:rgba(255,255,255,0.05);border-color:var(--border)">
+            <h4 class="font-bold mb-2 text-sm" style="color:var(--text)">What I did</h4>
+            <ul id="modalLeftList" class="bullet-list grid gap-2 list-none"></ul>
+          </div>
+          <div class="p-4 rounded-[18px] border" style="background:rgba(255,255,255,0.05);border-color:var(--border)">
+            <h4 class="font-bold mb-2 text-sm" style="color:var(--text)">Impact</h4>
+            <ul id="modalRightList" class="bullet-list grid gap-2 list-none"></ul>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2.5 mt-1">
+          <a href="#" class="btn btn-primary magnetic inline-flex items-center justify-center px-6 py-3.5 rounded-full font-bold transition-transform">Live Preview</a>
+          <a href="#" class="btn btn-secondary magnetic inline-flex items-center justify-center px-6 py-3.5 rounded-full font-bold transition-transform">View GitHub</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── CERTIFICATE FULL-SCREEN VIEWER ── -->
+  <div id="certificateViewer" role="dialog" aria-modal="true" aria-label="Certificate preview">
+    <button class="certificate-close" type="button" aria-label="Close certificate preview">×</button>
+    <img id="certificateViewerImage" src="" alt="" />
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const body = document.body;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = themeToggle.querySelector('.theme-icon');
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    const scrollProgress = document.getElementById('scrollProgress');
+    const toTop = document.getElementById('toTop');
+    const typewriter = document.getElementById('typewriter');
+    const contactForm = document.getElementById('contactForm');
+    const formMsg = document.getElementById('formMsg');
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalClose = document.getElementById('modalClose');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalTag = document.getElementById('modalTag');
+    const modalImage = document.getElementById('modalImage');
+    const modalMeta = document.getElementById('modalMeta');
+    const modalLeftList = document.getElementById('modalLeftList');
+    const modalRightList = document.getElementById('modalRightList');
+    const cursorDot = document.getElementById('cursorDot');
+    const cursorRing = document.getElementById('cursorRing');
+    const caseStudyList = document.getElementById('caseStudyList');
+    const csTag = document.getElementById('csTag');
+    const csTitle = document.getElementById('csTitle');
+    const csSubtitle = document.getElementById('csSubtitle');
+    const csStats = document.getElementById('csStats');
+    const caseTabs = document.getElementById('caseTabs');
+    const csPanelTitle = document.getElementById('csPanelTitle');
+    const csPanelSideTitle = document.getElementById('csPanelSideTitle');
+    const csPanelLeft = document.getElementById('csPanelLeft');
+    const csPanelRight = document.getElementById('csPanelRight');
+    const csNextBtn = document.getElementById('csNextBtn');
+    const csOpenModalBtn = document.getElementById('csOpenModalBtn');
+
+    const roles = ["UI/UX Designer", "Full Stack Developer", "Graphics Designer"];
+
+    const projects = {
+      oryno: {
+        title: "ORYNO – Home Workout App", tag: "UI/UX Case Study",
+        desc: "A workout app focused on easy scheduling, motivation, and progress tracking for everyday fitness users.",
+        img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1600&q=80",
+        meta: ["Figma", "Research", "Wireframes", "Prototype"],
+        left: ["User research and competitor analysis","Wireframes, flow maps, and interaction design","High-fidelity prototype and visual system","Usability-focused final screens"],
+        right: ["Better task clarity for users","Cleaner onboarding and workout scheduling","Improved visual hierarchy","Designed for fast daily use"]
+      },
+      maserati: {
+        title: "Maserati GT2 Landing Page", tag: "Website Design",
+        desc: "A luxury landing page concept created to showcase speed, elegance, and premium visual storytelling.",
+        img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80",
+        meta: ["UI Design", "Luxury Brand", "Motion Feel", "Responsive"],
+        left: ["Bold hero layout with immersive visuals","Premium typography and dark styling","Section-based storytelling for the brand","Desktop-first visual presentation"],
+        right: ["High-end brand feel","Strong product focus","Motion-inspired layout rhythm","Built for impact"]
+      },
+      college: {
+        title: "College Website Management System", tag: "Full Stack Project",
+        desc: "A responsive management platform for students and staff with authentication, CRUD flows, and admin features.",
+        img: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=80",
+        meta: ["HTML","CSS","JS","Java","JSP","Servlets","JDBC","MySQL"],
+        left: ["Built with HTML, CSS, JavaScript, Java, JSP, Servlets, JDBC, and MySQL","Student and staff portals with secure access","CRUD operations for records and workflows","Responsive UI and structured database handling"],
+        right: ["Simplified admin management","Better data handling and accessibility","Practical campus workflow support","Scalable full-stack architecture"]
+      },
+      todoList: {
+        title: "To Do List", tag: "Web Application",
+        desc: "A focused task-management app that helps users capture, organize, and complete everyday tasks with a simple workflow.",
+        img: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=1600&q=80",
+        meta: ["HTML", "CSS", "JavaScript", "Responsive"],
+        left: ["Create and manage tasks through a clean, distraction-free interface","Track tasks as they move from planned to completed","Designed the layout to stay easy to scan on desktop and mobile","Used responsive UI patterns for a smooth everyday experience"],
+        right: ["Clearer daily task planning","Faster task updates","Simple, accessible interaction flow","Practical JavaScript project"]
+      }
+    };
+
+    const caseStudies = [
+      {
+        key:"oryno", title:"ORYNO", chip:"UI/UX",
+        short:"Home workout app designed for routine building and easy fitness tracking.",
+        stats:["Research-led","Mobile-first","Prototype tested"],
+        tabs:{
+          overview:{leftTitle:"Overview",rightTitle:"Deliverables",left:["A mobile experience for users who want simple daily workout planning","Built around habit formation, progress tracking, and clarity","Focused on low-friction onboarding and fast session access"],right:["User flows","Wireframes","High-fidelity screens","Interactive prototype"]},
+          problem:{leftTitle:"Problem",rightTitle:"Why it mattered",left:["Many fitness apps overload users with too many steps and visual clutter","New users often quit early when the interface feels too heavy","The challenge was to make workouts feel simple, motivating, and quick"],right:["Reduce decision fatigue","Make planning feel effortless","Keep the user moving forward"]},
+          process:{leftTitle:"Process",rightTitle:"Design work",left:["Mapped user journeys from onboarding to workout completion","Created wireframes and refined layouts after reviewing key flows","Tested interactions and improved hierarchy for clarity"],right:["Research","Flow mapping","Wireframing","Prototype testing"]},
+          solution:{leftTitle:"Solution",rightTitle:"What changed",left:["A clean dashboard with today's workout front and center","Clear action buttons for start, resume, and schedule","Progress cards and motivational cues placed where users need them"],right:["Faster access to sessions","Less visual noise","More confidence while using the app"]},
+          impact:{leftTitle:"Impact",rightTitle:"Outcome",left:["Improved readability and task clarity","A more intuitive experience for first-time users","A stronger foundation for future feature expansion"],right:["Better usability","Stronger flow structure","More polished app story"]}
+        }
+      },
+      {
+        key:"maserati", title:"Maserati GT2", chip:"Web Design",
+        short:"Luxury landing page concept with motion-inspired storytelling and premium styling.",
+        stats:["Luxury feel","Desktop focus","Brand storytelling"],
+        tabs:{
+          overview:{leftTitle:"Overview",rightTitle:"Deliverables",left:["A premium car landing page built to communicate speed and elegance","Designed to feel cinematic, sharp, and visually refined","Focused on high-impact first impressions"],right:["Hero layout","Section composition","Luxury typography","Visual system"]},
+          problem:{leftTitle:"Problem",rightTitle:"Why it mattered",left:["Automotive landing pages often look generic or too text-heavy","The experience needed to feel premium at a glance","The page had to support brand emotion, not just product details"],right:["Build a strong emotional hook","Create visual prestige","Make the product feel aspirational"]},
+          process:{leftTitle:"Process",rightTitle:"Design work",left:["Explored layout rhythm, spacing, and visual hierarchy","Created a dark premium palette with high-contrast sections","Balanced detail with whitespace to keep the page sharp"],right:["Moodboarding","Section planning","Typography exploration","Visual balancing"]},
+          solution:{leftTitle:"Solution",rightTitle:"What changed",left:["A strong cinematic hero section","Clean callouts for features and specifications","Smooth flow that highlights the vehicle without distraction"],right:["Better brand perception","Higher visual impact","Premium presentation"]},
+          impact:{leftTitle:"Impact",rightTitle:"Outcome",left:["A polished concept that feels closer to an automotive campaign site","Supports storytelling and product focus equally well","Shows a more premium UI direction"],right:["Stronger luxury identity","Clearer brand energy","A more memorable landing experience"]}
+        }
+      },
+      {
+        key:"college", title:"College Website Management System", chip:"Full Stack",
+        short:"Student and staff management portal with responsive UI and backend operations.",
+        stats:["CRUD system","Secure login","Responsive UI"],
+        tabs:{
+          overview:{leftTitle:"Overview",rightTitle:"Deliverables",left:["A full-stack platform for college operations and user management","Built to support student and staff workflows efficiently","Designed to make daily tasks easier for admin users"],right:["Frontend UI","Backend logic","Database integration","Role-based views"]},
+          problem:{leftTitle:"Problem",rightTitle:"Why it mattered",left:["College operations can become messy when records are handled manually","Different user roles need different levels of access and visibility","The system needed to be simple, responsive, and reliable"],right:["Reduce manual work","Keep data organized","Support multiple roles"]},
+          process:{leftTitle:"Process",rightTitle:"Development work",left:["Built responsive screens using HTML, CSS, and JavaScript","Implemented backend flows using Java, JSP, Servlets, JDBC, and MySQL","Structured CRUD operations for records and management actions"],right:["Frontend development","Database design","Backend integration","Testing and refinement"]},
+          solution:{leftTitle:"Solution",rightTitle:"What changed",left:["Role-based dashboards for students and staff","Simplified CRUD actions and data handling","A responsive interface that works well across devices"],right:["Faster workflows","Less admin effort","Better usability"]},
+          impact:{leftTitle:"Impact",rightTitle:"Outcome",left:["Improved usability for everyday college tasks","Showcases both design and full-stack development capability","A practical system that demonstrates real product thinking"],right:["Strong portfolio project","Practical backend experience","Clear end-to-end ownership"]}
+        }
+      }
+    ];
+
+    let currentCaseIndex = 0;
+    let currentTab = 'overview';
+
+    /* ── Theme ── */
+    function setTheme(theme) {
+      if (theme === 'light') { root.setAttribute('data-theme','light'); themeIcon.textContent = '☀'; }
+      else                   { root.removeAttribute('data-theme');      themeIcon.textContent = '☾'; }
+      localStorage.setItem('theme', theme);
+    }
+    setTheme(localStorage.getItem('theme') || 'dark');
+    themeToggle.addEventListener('click', () => {
+      setTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+    });
+
+    /* ── Mobile nav ── */
+    menuToggle.addEventListener('click', () => navLinks.classList.toggle('show'));
+    navLinks.querySelectorAll('a').forEach(l => l.addEventListener('click', () => navLinks.classList.remove('show')));
+
+    /* ── Typewriter ── */
+    function typewriterEffect() {
+      let ri = 0, ci = 0, del = false;
+      const tick = () => {
+        const role = roles[ri];
+        typewriter.textContent = role.slice(0, ci);
+        if (!del) { ci++; if (ci > role.length) { del = true; setTimeout(tick, 1100); return; } }
+        else       { ci--; if (ci < 0) { del = false; ri = (ri + 1) % roles.length; ci = 0; } }
+        setTimeout(tick, del ? 55 : 90);
+      };
+      tick();
+    }
+    typewriterEffect();
+
+    /* ── Reveal on scroll ── */
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+    /* ── Counter ── */
+    const countUp = el => {
+      const target = +el.dataset.target, duration = 1600, t0 = performance.now();
+      const upd = now => { const p = Math.min((now - t0) / duration, 1); el.textContent = Math.floor(p * target); if (p < 1) requestAnimationFrame(upd); else el.textContent = target; };
+      requestAnimationFrame(upd);
+    };
+    let countersStarted = false;
+    new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting && !countersStarted) { countersStarted = true; document.querySelectorAll('.counter').forEach(countUp); } });
+    }, { threshold: 0.3 }).observe(document.querySelector('.stats'));
+
+    /* ── Scroll events ── */
+    window.addEventListener('scroll', () => {
+      const s = window.scrollY, h = document.documentElement.scrollHeight - window.innerHeight;
+      scrollProgress.style.width = `${(s / h) * 100}%`;
+      toTop.classList.toggle('show', s > 500);
+      highlightActiveSection();
+    });
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    /* ── Project filters ── */
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('active');
+          b.style.background = 'var(--surface)'; b.style.borderColor = 'var(--border)'; b.style.color = 'var(--text)';
+        });
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.project-card').forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    /* ── Modal ── */
+    function openProjectModal(key) {
+      const p = projects[key]; if (!p) return;
+      modalTag.textContent = p.tag; modalTitle.textContent = p.title; modalDesc.textContent = p.desc;
+      modalImage.src = p.img; modalImage.alt = p.title;
+      modalMeta.innerHTML = p.meta.map(m => `<span class="px-3 py-2 rounded-full border text-sm font-semibold" style="background:rgba(255,255,255,0.07);border-color:var(--border);color:var(--text)">${m}</span>`).join('');
+      modalLeftList.innerHTML  = p.left.map(i => `<li>${i}</li>`).join('');
+      modalRightList.innerHTML = p.right.map(i => `<li>${i}</li>`).join('');
+      modalOverlay.style.display = 'grid'; body.style.overflow = 'hidden';
+    }
+    document.querySelectorAll('.open-modal').forEach(btn => btn.addEventListener('click', () => openProjectModal(btn.dataset.project)));
+    function closeModal() { modalOverlay.style.display = 'none'; body.style.overflow = ''; }
+    modalClose.addEventListener('click', closeModal);
+    modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    /* ── Certificate full-screen viewer ── */
+    const certificateViewer = document.getElementById('certificateViewer');
+    const certificateViewerImage = document.getElementById('certificateViewerImage');
+    const certificateClose = certificateViewer.querySelector('.certificate-close');
+    function openCertificate(card) {
+      certificateViewerImage.src = card.dataset.certificate;
+      certificateViewerImage.alt = card.dataset.title;
+      certificateViewer.classList.add('open');
+      body.style.overflow = 'hidden';
+      certificateClose.focus();
+    }
+    function closeCertificate() {
+      certificateViewer.classList.remove('open');
+      certificateViewerImage.src = '';
+      body.style.overflow = '';
+    }
+    document.querySelectorAll('.certificate-card, .experience-card').forEach(card => {
+      card.addEventListener('click', () => openCertificate(card));
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCertificate(card); }
+      });
+    });
+    certificateClose.addEventListener('click', closeCertificate);
+    certificateViewer.addEventListener('click', e => { if (e.target === certificateViewer) closeCertificate(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && certificateViewer.classList.contains('open')) closeCertificate(); });
+
+    /* ── Contact form ── */
+    contactForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const n = document.getElementById('name').value.trim(), em = document.getElementById('email').value.trim(),
+            s = document.getElementById('subject').value.trim(), m = document.getElementById('message').value.trim();
+      if (!n || !em || !s || !m) { formMsg.textContent = "Please fill in all fields."; formMsg.style.color = "#ef4444"; return; }
+      if (!/\S+@\S+\.\S+/.test(em)) { formMsg.textContent = "Please enter a valid email address."; formMsg.style.color = "#ef4444"; return; }
+      formMsg.textContent = "Message ready to send! Connect this form to your backend or email service.";
+      formMsg.style.color = "var(--accent)"; contactForm.reset();
+    });
+
+    /* ── Active nav highlight ── */
+    const allSections = document.querySelectorAll('section[id]');
+    const navLinkItems = document.querySelectorAll('.nav-link');
+    function highlightActiveSection() {
+      let current = '';
+      allSections.forEach(sec => { if (window.scrollY >= sec.offsetTop - 130 && window.scrollY < sec.offsetTop - 130 + sec.offsetHeight) current = sec.id; });
+      navLinkItems.forEach(l => { l.classList.toggle('active', l.getAttribute('href') === `#${current}`); });
+    }
+    highlightActiveSection();
+
+    /* ── Custom cursor ── */
+    if (window.matchMedia('(pointer: fine)').matches) {
+      body.classList.add('cursor-visible');
+      let mx = innerWidth/2, my = innerHeight/2, rx = mx, ry = my;
+      document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursorDot.style.transform = `translate(${mx}px,${my}px)`; });
+      (function animCursor() { rx += (mx-rx)*0.14; ry += (my-ry)*0.14; cursorRing.style.transform = `translate(${rx}px,${ry}px)`; requestAnimationFrame(animCursor); })();
+      document.querySelectorAll('a,button,.project-card,.skill-card,.cert-card,input,textarea,.case-study-card,.case-tab').forEach(el => {
+        el.addEventListener('mouseenter', () => cursorRing.classList.add('hover'));
+        el.addEventListener('mouseleave', () => cursorRing.classList.remove('hover'));
+      });
+    }
+
+    /* ── Magnetic buttons ── */
+    document.querySelectorAll('.magnetic').forEach(el => {
+      el.addEventListener('mousemove', e => {
+        const r = el.getBoundingClientRect();
+        el.style.transform = `translate(${((e.clientX-r.left)/r.width-0.5)*12}px,${((e.clientY-r.top)/r.height-0.5)*12}px)`;
+      });
+      el.addEventListener('mouseleave', () => { el.style.transform = 'translate(0,0)'; });
+    });
+
+    /* Blob parallax removed — using CSS-animated background */
+
+    /* ── Case study ── */
+    function renderCaseStudyList() {
+      caseStudyList.innerHTML = caseStudies.map((cs, i) => `
+        <div class="case-study-card ${i === currentCaseIndex ? 'active' : ''} p-[18px] rounded-[22px] border cursor-pointer transition-all hover:-translate-y-0.5 hover:border-[rgba(110,168,254,0.45)] grid gap-3" data-index="${i}" style="border-color:var(--border);background:var(--surface)">
+          <div style="display:flex;justify-content:space-between;gap:16px;align-items:center">
+            <div>
+              <span class="inline-block w-fit px-3 py-2 rounded-full text-sm font-bold mb-1.5" style="background:rgba(110,168,254,0.16);color:var(--text)">${cs.chip}</span>
+              <h3 class="font-bold text-[1.1rem] mb-1.5" style="color:var(--text)">${cs.title}</h3>
+              <p style="color:var(--muted);line-height:1.55;font-size:0.9rem">${cs.short}</p>
+            </div>
+            <span class="px-3 py-2 rounded-full border text-xs whitespace-nowrap" style="background:rgba(255,255,255,0.08);border-color:var(--border);color:var(--text)">0${i+1}</span>
+          </div>
+        </div>
+      `).join('');
+      caseStudyList.querySelectorAll('.case-study-card').forEach(card => {
+        card.addEventListener('click', () => { currentCaseIndex = +card.dataset.index; currentTab = 'overview'; renderCaseStudyList(); renderCaseStudyContent(); updateCaseTabs(); });
+      });
+    }
+
+    function updateCaseTabs() {
+      caseTabs.querySelectorAll('.case-tab').forEach(t => {
+        const isActive = t.dataset.tab === currentTab;
+        t.classList.toggle('active', isActive);
+        if (!isActive) { t.style.background = 'rgba(255,255,255,0.04)'; t.style.borderColor = 'var(--border)'; t.style.color = 'var(--text)'; }
+      });
+    }
+
+    function renderCaseStudyContent() {
+      const cs = caseStudies[currentCaseIndex], td = cs.tabs[currentTab];
+      csTag.textContent = cs.chip; csTitle.textContent = cs.title; csSubtitle.textContent = cs.short;
+      csStats.innerHTML = cs.stats.map(s => `<div class="p-3.5 rounded-[18px] border" style="background:rgba(255,255,255,0.05);border-color:var(--border)"><strong class="block text-xl mb-1" style="color:var(--text)">${s}</strong><span style="color:var(--muted);font-size:0.85rem">Selected highlight</span></div>`).join('');
+      csPanelTitle.textContent = td.leftTitle; csPanelSideTitle.textContent = td.rightTitle;
+      csPanelLeft.innerHTML  = td.left.map(i => `<li>${i}</li>`).join('');
+      csPanelRight.innerHTML = td.right.map(i => `<li>${i}</li>`).join('');
+      csOpenModalBtn.onclick = () => openProjectModal(cs.key);
+    }
+
+    caseTabs.addEventListener('click', e => {
+      const btn = e.target.closest('.case-tab'); if (!btn) return;
+      currentTab = btn.dataset.tab; updateCaseTabs(); renderCaseStudyContent();
+    });
+    csNextBtn.addEventListener('click', () => {
+      currentCaseIndex = (currentCaseIndex + 1) % caseStudies.length;
+      currentTab = 'overview'; renderCaseStudyList(); updateCaseTabs(); renderCaseStudyContent();
+    });
+
+    renderCaseStudyList();
+    renderCaseStudyContent();
+    updateCaseTabs();
+  </script>
+</body>
+</html>
